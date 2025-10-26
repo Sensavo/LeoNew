@@ -242,7 +242,8 @@ function Screenshots() {
               <CarouselItem key={src}>
                 <div className="overflow-hidden rounded-xl border bg-white/60 shadow" style={{backdropFilter:"blur(12px)"}}>
                   <div className="aspect-[16/9] w-full">
-                    <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" />
+                    <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
+                    <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
                   </div>
                 </div>
               </CarouselItem>
