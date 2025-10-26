@@ -142,7 +142,8 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
         <div className="relative">
           <div className="relative z-10 overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
             <div className="aspect-[16/10] w-full">
-              <img src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" />
+              <img src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
+              <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
             </div>
           </div>
           <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-teal-200/40" />
