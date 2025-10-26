@@ -69,6 +69,10 @@ export default function LandingPage() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-4xl overflow-hidden p-0">
+          <DialogHeader className="sr-only">
+            <DialogTitle>Image Searcher Tutorial</DialogTitle>
+            <DialogDescription>Embedded YouTube walkthrough</DialogDescription>
+          </DialogHeader>
           <div className="aspect-video w-full bg-black">
             <iframe
               title="Image Searcher tutorial"
