@@ -129,9 +129,7 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
               Add to Chrome
               <ExternalLink className="h-4 w-4" />
             </Button>
-            <DialogTrigger asChild>
-              <Button variant="outline" onClick={onOpenVideo}><Play className="h-4 w-4" /> Watch tutorial</Button>
-            </DialogTrigger>
+            <Button variant="outline" onClick={onOpenVideo}><Play className="h-4 w-4" /> Watch tutorial</Button>
             <Button variant="ghost" onClick={onCopyLink}>Copy store link</Button>
           </div>
           <p className="mt-3 text-sm text-slate-500 max-w-lg">Supports Google, Bing, Yandex, Baidu, TinEye and more. Free to install.</p>
