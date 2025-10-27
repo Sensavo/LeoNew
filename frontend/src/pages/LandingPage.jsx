@@ -44,7 +44,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--grad-hero)] text-slate-900">
+    <div className="min-h-screen text-slate-900" style={{background:"linear-gradient(135deg, rgba(237,233,254,.9), rgba(255,228,230,.75))"}}>
       <Header onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
 
       <main>
@@ -106,39 +106,34 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
-    <section className="relative">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-80px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-fuchsia-200/60 to-violet-200/60 blur-3xl animate-float-slow" />
-      </div>
-
+    <section className="relative overflow-hidden" style={{background:"linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%)"}}>
+      <div className="absolute inset-0 opacity-20" style={{background:"radial-gradient(700px 200px at 20% 20%, rgba(255,255,255,.8), transparent), radial-gradient(700px 200px at 80% 80%, rgba(255,255,255,.6), transparent)"}} />
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-12 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
-          <Badge className="mb-4 bg-violet-600 text-white hover:bg-violet-700">New</Badge>
-          <h1 className="font-extrabold tracking-tight text-4xl md:text-5xl" style={{fontFamily:"Manrope, ui-sans-serif"}}>
+          <Badge className="mb-4 bg-white/20 text-white ring-1 ring-white/40">New</Badge>
+          <h1 className="font-extrabold tracking-tight text-4xl md:text-5xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
-          <p className="mt-4 max-w-xl text-slate-600">
+          <p className="mt-4 max-w-xl text-white/80">
             {mock.hero}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_10px_30px_-10px_rgba(31,42,68,.6)]">
+            <Button onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_18px_50px_-12px_rgba(255,255,255,.6)]">
               Add to Chrome
               <ExternalLink className="h-4 w-4" />
             </Button>
-            <Button variant="outline" onClick={onOpenVideo}><Play className="h-4 w-4" /> Watch tutorial</Button>
+            <Button variant="outline" onClick={onOpenVideo} className="border-white/50 text-white hover:bg-white/10"><Play className="h-4 w-4" /> Watch tutorial</Button>
           </div>
-          <p className="mt-3 text-sm text-slate-500 max-w-lg">Supports Google, Bing, Yandex, Baidu, TinEye and more. Free to install.</p>
         </div>
 
         <div className="relative">
-          <div className="relative z-10 overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
+          <div className="relative z-10 overflow-hidden rounded-2xl border border-white/20 bg-white/80 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
             <div className="aspect-[16/10] w-full relative">
-              <img referrerPolicy="no-referrer" crossOrigin="anonymous" src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
-              <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
+              <img src="/images/shot1.jpg" alt="Context menu reverse image search" className="h-full w-full object-cover" />
             </div>
           </div>
-          <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-violet-100/60 animate-float-slow" />
-          <div className="absolute -right-6 -top-6 z-0 h-28 w-28 rounded-full bg-rose-100/60 animate-float-slow" style={{animationDelay:'-1.5s'}} />
+          <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-white/30" />
+          <div className="absolute -right-6 -top-6 z-0 h-28 w-28 rounded-full bg-white/20" />
         </div>
       </div>
     </section>
@@ -159,6 +154,7 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
 });
 
 function Features() {
+  const items = mock.features;
   return (
     <section id="features" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-10">
@@ -167,25 +163,19 @@ function Features() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {mock.features.map((f) => {
-          const Icon = ICONS[f.icon] || Check;
-          return (
-            <Card key={f.title} className="group relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base font-bold">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-violet-50 to-rose-50 text-violet-700 ring-1 ring-violet-200">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  {f.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-slate-600">{f.description}</p>
-              </CardContent>
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-rose-100" />
-            </Card>
-          );
-        })}
+        {items.map((f) => (
+          <div key={f.title} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+            <div className="flex items-start gap-3">
+              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-500 to-rose-500 text-white grid place-items-center shadow-sm">
+                {/* decorative icon dot removed; minimal tile */}
+              </div>
+              <div>
+                <h4 className="font-bold leading-snug">{f.title}</h4>
+                <p className="mt-1 text-sm text-slate-600">{f.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -200,17 +190,11 @@ function HowItWorks() {
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         {mock.howItWorks.map((s) => (
-          <Card key={s.step} className="transition-transform duration-200 hover:-translate-y-0.5">
-            <CardHeader>
-              <CardTitle className="text-base font-bold flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-white text-sm">{s.step}</span>
-                {s.title}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-slate-600">{s.description}</p>
-            </CardContent>
-          </Card>
+          <div key={s.step} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+            <div className="text-sm font-bold inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-white mr-2 align-top">{s.step}</div>
+            <span className="font-bold">{s.title}</span>
+            <p className="mt-2 text-sm text-slate-600">{s.description}</p>
+          </div>
         ))}
       </div>
     </section>
@@ -218,6 +202,7 @@ function HowItWorks() {
 }
 
 function Screenshots() {
+  const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-6 flex items-end justify-between">
@@ -227,12 +212,11 @@ function Screenshots() {
       <div className="relative">
         <Carousel className="w-full">
           <CarouselContent>
-            {mock.screenshots.map((src, i) => (
+            {shots.map((src, i) => (
               <CarouselItem key={src}>
                 <div className="overflow-hidden rounded-xl border bg-white/60 shadow relative" style={{backdropFilter:"blur(12px)"}}>
                   <div className="aspect-[16/9] w-full relative">
-                    <img referrerPolicy="no-referrer" crossOrigin="anonymous" src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
-                    <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
+                    <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" />
                   </div>
                 </div>
               </CarouselItem>
