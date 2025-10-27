@@ -1,103 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root { color-scheme: light; }
 
-body {
-    margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-        "Helvetica Neue", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Oxygen","Ubuntu","Cantarell","Fira Sans","Droid Sans","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
-h1, h2, h3, .font-display { font-family: Manrope, Inter, ui-sans-serif; }
+h1,h2,h3,.font-display{font-family:Manrope,Inter,ui-sans-serif}
+code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 
-code { font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace; }
+@layer base{ :root{--background:0 0% 100%;--foreground:223 54% 11%;--card:0 0% 100%;--card-foreground:223 54% 11%;--popover:0 0% 100%;--popover-foreground:223 54% 11%;--primary:226 45% 24%;--primary-foreground:0 0% 98%;--secondary:260 40% 96%;--secondary-foreground:223 54% 11%;--muted:260 40% 96%;--muted-foreground:219 16% 46%;--accent:260 40% 96%;--accent-foreground:223 54% 11%;--destructive:352 84% 60%;--destructive-foreground:0 0% 98%;--border:220 32% 91%;--input:220 32% 91%;--ring:223 54% 11%;--radius:.75rem} .dark{--background:223 54% 6%;--foreground:0 0% 98%;--card:223 54% 9%;--card-foreground:0 0% 98%;--popover:223 54% 9%;--popover-foreground:0 0% 98%;--primary:226 45% 34%;--primary-foreground:210 40% 98%;--secondary:260 40% 15%;--secondary-foreground:0 0% 98%;--muted:260 40% 15%;--muted-foreground:220 12% 70%;--accent:260 40% 15%;--accent-foreground:0 0% 98%;--destructive:352 62% 34%;--destructive-foreground:0 0% 98%;--border:223 42% 15%;--input:223 42% 15%;--ring:260 40% 83%} }
+@layer base{ *{@apply border-border} body{@apply bg-background text-foreground} }
 
-/* Brand Palette derived from logo (deep navy + lilac→rose accents) */
-@layer base {
-  :root {
-        /* Base surfaces */
-        --background: 0 0% 100%;
-        --foreground: 223 54% 11%; /* deep navy */
-        --card: 0 0% 100%;
-        --card-foreground: 223 54% 11%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 223 54% 11%;
-        /* Primary is deep navy (buttons/links), accents use gradients in sections */
-        --primary: 226 45% 24%; /* ~#1f2a44 */
-        --primary-foreground: 0 0% 98%;
-        --secondary: 260 40% 96%; /* lavender surface */
-        --secondary-foreground: 223 54% 11%;
-        --muted: 260 40% 96%;
-        --muted-foreground: 219 16% 46%;
-        --accent: 260 40% 96%;
-        --accent-foreground: 223 54% 11%;
-        --destructive: 352 84% 60%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 220 32% 91%;
-        --input: 220 32% 91%;
-        --ring: 223 54% 11%;
-        --radius: 0.75rem;
-    }
-  .dark {
-        --background: 223 54% 6%;
-        --foreground: 0 0% 98%;
-        --card: 223 54% 9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 223 54% 9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 226 45% 34%;
-        --primary-foreground: 210 40% 98%;
-        --secondary: 260 40% 15%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 260 40% 15%;
-        --muted-foreground: 220 12% 70%;
-        --accent: 260 40% 15%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 352 62% 34%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 223 42% 15%;
-        --input: 223 42% 15%;
-        --ring: 260 40% 83%;
-    }
-}
+::selection{background:rgba(245,136,180,.25)} a{transition:color .2s ease}
 
-@layer base {
-  * { @apply border-border; }
-  body { @apply bg-background text-foreground; }
-}
+:root{ --grad-hero: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); --grad-cta: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); }
 
-/* Selection + subtle link hovers */
-::selection { background: rgba(245, 136, 180, 0.25); } /* rose tint */
-a { transition: color .2s ease; }
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.animate-gradient-slow{background-size:200% 200%;animation:gradientShift 12s ease-in-out infinite}
 
-/* Decorative gradients (kept light, <20% area rule) */
-:root {
-  --grad-hero: linear-gradient(135deg, rgba(237,233,254,0.9), rgba(255,228,230,0.75));
-  --grad-cta: linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%);
-}
-
-/* Minimal animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-  100% { transform: translateY(0px); }
-}
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.animate-float-slow { animation: float 6s ease-in-out infinite; }
-.animate-gradient-slow { background-size: 200% 200%; animation: gradientShift 12s ease-in-out infinite; }
-
-/* Reduce motion respects */
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
