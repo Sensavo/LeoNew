@@ -13,6 +13,8 @@ import { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch, ChevronRight, 
 
 const ICONS = { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch };
 
+const NOISE_BG = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><filter id=\"n\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" stitchTiles=\"stitch\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter><rect width=\"120\" height=\"120\" filter=\"url(%23n)\" opacity=\"0.05\"/></svg>')";
+
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
   const enginesRef = useRef(null);
@@ -94,7 +96,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="relative overflow-hidden" style={{background:"linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%)"}}>
-      {/* Removed extra radials to avoid visible seam */}
+      <div className="absolute inset-0 pointer-events-none" style={{backgroundImage: `${NOISE_BG}, repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0px, rgba(255,255,255,.06) 2px, transparent 2px, transparent 6px)`}} />
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pb-28 md:pt-28">
         <div>
           <Badge className="mb-5 bg-white/20 text-white ring-1 ring-white/40">New</Badge>
@@ -130,8 +132,8 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
     <section ref={ref} className="relative border-y border-slate-200/70 bg-white">
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" style={{background:"linear-gradient(90deg, rgba(155,93,229,0.06), rgba(241,91,181,0.06))"}} />
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-5 overflow-x-auto">
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-60" style={{background:"linear-gradient(90deg, rgba(155,93,229,0.06), rgba(241,91,181,0.06))"}} />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-6 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
         ))}
@@ -242,8 +244,8 @@ function FAQ() {
 function CTA({ onAddToChrome }) {
   return (
     <section id="privacy" className="relative overflow-hidden py-20 text-white">
-      {/* single continuous gradient without overlays to avoid seams */}
       <div className="absolute inset-0 animate-gradient-slow" style={{background:"linear-gradient(135deg, rgba(155,93,229,1) 0%, rgba(241,91,181,1) 100%)"}} />
+      <div className="absolute inset-0 pointer-events-none" style={{backgroundImage: `${NOISE_BG}, repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 2px, transparent 2px, transparent 6px)`}} />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-10 md:grid-cols-3">
           <div className="md:col-span-2">
