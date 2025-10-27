@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
 import { Button } from "@/components/ui/button";
@@ -9,16 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import {
-  Check,
-  MousePointerClick,
-  ShieldCheck,
-  Grid,
-  ScanSearch,
-  ChevronRight,
-  ExternalLink,
-  Play,
-} from "lucide-react";
+import { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch, ChevronRight, ExternalLink, Play } from "lucide-react";
 
 const ICONS = { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch };
 
@@ -35,16 +26,12 @@ export default function LandingPage() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced) {
-      document.documentElement.style.scrollBehavior = "smooth";
-    }
-    return () => {
-      document.documentElement.style.scrollBehavior = "auto";
-    };
+    if (!prefersReduced) document.documentElement.style.scrollBehavior = "smooth";
+    return () => { document.documentElement.style.scrollBehavior = "auto"; };
   }, []);
 
   return (
-    <div className="min-h-screen text-slate-900" style={{background:"linear-gradient(135deg, rgba(237,233,254,.9), rgba(255,228,230,.75))"}}>
+    <div className="min-h-screen bg-white text-slate-900">
       <Header onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
 
       <main>
@@ -82,20 +69,20 @@ export default function LandingPage() {
 
 function Header({ onAddToChrome, onOpenVideo }) {
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-slate-200/60">
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-slate-200/60">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <BrandLogo />
-        <nav className="hidden md:flex items-center gap-7 text-sm text-slate-700">
-          <a href="#features" className="hover:text-slate-900">Features</a>
-          <a href="#how" className="hover:text-slate-900">How it works</a>
-          <a href="#faq" className="hover:text-slate-900">FAQ</a>
-          <a href="#privacy" className="hover:text-slate-900">Privacy</a>
+        <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
+          <a href="#features" className="hover:text-slate-900 font-medium">Features</a>
+          <a href="#how" className="hover:text-slate-900 font-medium">How it works</a>
+          <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
+          <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Button variant="ghost" className="hidden sm:inline-flex" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
-          <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button size="lg" onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90">
             Add to Chrome <ExternalLink className="h-4 w-4" />
           </Button>
         </div>
@@ -107,22 +94,24 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="relative overflow-hidden" style={{background:"linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%)"}}>
-      <div className="absolute inset-0 opacity-20" style={{background:"radial-gradient(700px 200px at 20% 20%, rgba(255,255,255,.8), transparent), radial-gradient(700px 200px at 80% 80%, rgba(255,255,255,.6), transparent)"}} />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-12 md:grid-cols-2 md:pb-24 md:pt-24">
+      {/* Removed extra radials to avoid visible seam */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pb-28 md:pt-28">
         <div>
-          <Badge className="mb-4 bg-white/20 text-white ring-1 ring-white/40">New</Badge>
-          <h1 className="font-extrabold tracking-tight text-4xl md:text-5xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
+          <Badge className="mb-5 bg-white/20 text-white ring-1 ring-white/40">New</Badge>
+          <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
-          <p className="mt-4 max-w-xl text-white/80">
+          <p className="mt-5 max-w-xl text-white/85 text-lg">
             {mock.hero}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_18px_50px_-12px_rgba(255,255,255,.6)]">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_18px_50px_-12px_rgba(255,255,255,.6)]">
               Add to Chrome
               <ExternalLink className="h-4 w-4" />
             </Button>
-            <Button variant="outline" onClick={onOpenVideo} className="border-white/50 text-white hover:bg-white/10"><Play className="h-4 w-4" /> Watch tutorial</Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="border-white/50 text-white hover:bg-white/10">
+              <Play className="h-4 w-4" /> Watch tutorial
+            </Button>
           </div>
         </div>
 
@@ -132,8 +121,6 @@ function Hero({ onAddToChrome, onOpenVideo }) {
               <img src="/images/shot1.jpg" alt="Context menu reverse image search" className="h-full w-full object-cover" />
             </div>
           </div>
-          <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-white/30" />
-          <div className="absolute -right-6 -top-6 z-0 h-28 w-28 rounded-full bg-white/20" />
         </div>
       </div>
     </section>
@@ -142,9 +129,9 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} className="relative border-y border-slate-200/70 bg-white/60 backdrop-blur">
+    <section ref={ref} className="relative border-y border-slate-200/70 bg-white">
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" style={{background:"linear-gradient(90deg, rgba(155,93,229,0.06), rgba(241,91,181,0.06))"}} />
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 overflow-x-auto">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-5 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
         ))}
@@ -154,28 +141,30 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
 });
 
 function Features() {
-  const items = mock.features;
   return (
-    <section id="features" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-10">
-        <h2 className="text-3xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Key features</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">Purpose‑built for researchers, journalists, and creators who need fast, accurate reverse image search.</p>
+    <section id="features" className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mb-12">
+        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Key features</h2>
+        <p className="mt-3 max-w-2xl text-slate-600">Purpose‑built for researchers, journalists, and creators who need fast, accurate reverse image search.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {items.map((f) => (
-          <div key={f.title} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-            <div className="flex items-start gap-3">
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-500 to-rose-500 text-white grid place-items-center shadow-sm">
-                {/* decorative icon dot removed; minimal tile */}
-              </div>
-              <div>
-                <h4 className="font-bold leading-snug">{f.title}</h4>
-                <p className="mt-1 text-sm text-slate-600">{f.description}</p>
+        {mock.features.map((f) => {
+          const Icon = ICONS[f.icon] || Check;
+          return (
+            <div key={f.title} className="relative rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+              <div className="flex items-start gap-4">
+                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-violet-500 to-rose-500 text-white grid place-items-center shadow-sm">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-lg leading-snug">{f.title}</h4>
+                  <p className="mt-2 text-sm text-slate-600">{f.description}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
@@ -183,17 +172,17 @@ function Features() {
 
 function HowItWorks() {
   return (
-    <section id="how" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-8">
-        <h2 className="text-3xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>How it works</h2>
+    <section id="how" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mb-10">
+        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>How it works</h2>
         <p className="mt-2 max-w-2xl text-slate-600">Three simple steps to run a reverse image search anywhere on the web.</p>
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         {mock.howItWorks.map((s) => (
-          <div key={s.step} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-            <div className="text-sm font-bold inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-white mr-2 align-top">{s.step}</div>
-            <span className="font-bold">{s.title}</span>
-            <p className="mt-2 text-sm text-slate-600">{s.description}</p>
+          <div key={s.step} className="relative rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+            <div className="text-sm font-bold inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-white mr-3 align-top">{s.step}</div>
+            <span className="font-bold text-base">{s.title}</span>
+            <p className="mt-3 text-sm text-slate-600">{s.description}</p>
           </div>
         ))}
       </div>
@@ -204,9 +193,9 @@ function HowItWorks() {
 function Screenshots() {
   const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
-    <section className="mx-auto max-w-6xl px-6 py-12">
+    <section className="mx-auto max-w-6xl px-6 py-14">
       <div className="mb-6 flex items-end justify-between">
-        <h3 className="text-2xl font-extrabold" style={{fontFamily:"Manrope"}}>In action</h3>
+        <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>In action</h3>
         <span className="text-sm text-slate-500">Product screenshots</span>
       </div>
       <div className="relative">
@@ -214,7 +203,7 @@ function Screenshots() {
           <CarouselContent>
             {shots.map((src, i) => (
               <CarouselItem key={src}>
-                <div className="overflow-hidden rounded-xl border bg-white/60 shadow relative" style={{backdropFilter:"blur(12px)"}}>
+                <div className="overflow-hidden rounded-xl border bg-white shadow relative">
                   <div className="aspect-[16/9] w-full relative">
                     <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" />
                   </div>
@@ -232,9 +221,9 @@ function Screenshots() {
 
 function FAQ() {
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-8">
-        <h2 className="text-3xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked questions</h2>
+    <section id="faq" className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mb-10">
+        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked questions</h2>
       </div>
       <Accordion type="single" collapsible className="w-full">
         {mock.faqs.map((f, idx) => (
@@ -252,17 +241,17 @@ function FAQ() {
 
 function CTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden py-16 text-white">
+    <section id="privacy" className="relative overflow-hidden py-20 text-white">
+      {/* single continuous gradient without overlays to avoid seams */}
       <div className="absolute inset-0 animate-gradient-slow" style={{background:"linear-gradient(135deg, rgba(155,93,229,1) 0%, rgba(241,91,181,1) 100%)"}} />
-      <div className="absolute -inset-x-32 -bottom-24 h-48 opacity-40" style={{background:"radial-gradient(600px 120px at 40% 0%, rgba(255,255,255,.6), transparent)"}} />
       <div className="relative mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-8 md:grid-cols-3">
+        <div className="grid items-center gap-10 md:grid-cols-3">
           <div className="md:col-span-2">
-            <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-2 max-w-2xl text-white/90">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
+            <h3 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+            <p className="mt-3 max-w-2xl text-white/90">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
           </div>
-          <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_20px_60px_-15px_rgba(241,91,181,.55)]">
+          <div className="flex items-center gap-4 md:justify-end">
+            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_24px_70px_-25px_rgba(0,0,0,.45)]">
               Add to Chrome <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
@@ -274,14 +263,14 @@ function CTA({ onAddToChrome }) {
 
 function Footer() {
   return (
-    <footer className="border-t bg-white/70 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 md:flex-row md:items-center md:justify-between">
+    <footer className="border-t bg-white/80 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between">
         <BrandLogo withText={true} />
         <p className="text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</p>
-        <div className="flex items-center gap-4 text-sm">
-          <a className="hover:text-slate-900" href="#privacy">Privacy</a>
-          <a className="hover:text-slate-900" href="#faq">FAQ</a>
-          <a className="hover:text-slate-900" href="#features">Features</a>
+        <div className="flex items-center gap-5 text-sm">
+          <a className="hover:text-slate-900 font-medium" href="#privacy">Privacy</a>
+          <a className="hover:text-slate-900 font-medium" href="#faq">FAQ</a>
+          <a className="hover:text-slate-900 font-medium" href="#features">Features</a>
         </div>
       </div>
     </footer>
