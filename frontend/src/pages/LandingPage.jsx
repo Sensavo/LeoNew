@@ -52,7 +52,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-50 to-white text-slate-900">
+    <div className="min-h-screen bg-[var(--grad-hero)] text-slate-900">
       <Header onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
 
       <main>
@@ -103,7 +103,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
           <Button variant="ghost" className="hidden sm:inline-flex" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
-          <Button onClick={onAddToChrome} className="bg-teal-600 hover:bg-teal-700">
+          <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90">
             Add to Chrome <ExternalLink className="h-4 w-4" />
           </Button>
         </div>
@@ -116,12 +116,12 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
   return (
     <section className="relative">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-80px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-teal-300/40 blur-3xl" />
+        <div className="absolute left-1/2 top-[-80px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-fuchsia-200/60 to-violet-200/60 blur-3xl animate-float-slow" />
       </div>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-12 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
-          <Badge className="mb-4 bg-teal-600 text-white hover:bg-teal-700">New</Badge>
+          <Badge className="mb-4 bg-violet-600 text-white hover:bg-violet-700">New</Badge>
           <h1 className="font-extrabold tracking-tight text-4xl md:text-5xl" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
@@ -129,7 +129,7 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
             {mock.hero}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button onClick={onAddToChrome} className="bg-teal-600 hover:bg-teal-700">
+            <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90">
               Add to Chrome
               <ExternalLink className="h-4 w-4" />
             </Button>
@@ -141,13 +141,13 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
 
         <div className="relative">
           <div className="relative z-10 overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
-            <div className="aspect-[16/10] w-full">
+            <div className="aspect-[16/10] w-full relative">
               <img src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
               <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
             </div>
           </div>
-          <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-teal-200/40" />
-          <div className="absolute -right-6 -top-6 z-0 h-28 w-28 rounded-full bg-teal-100/60" />
+          <div className="absolute -left-6 -bottom-6 z-0 h-28 w-28 rounded-xl bg-violet-100/60 animate-float-slow" />
+          <div className="absolute -right-6 -top-6 z-0 h-28 w-28 rounded-full bg-rose-100/60 animate-float-slow" style={{animationDelay:'-1.5s'}} />
         </div>
       </div>
     </section>
@@ -160,7 +160,7 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 overflow-x-auto">
         {mock.engines.map((e) => (
           <div key={e} className="flex items-center gap-2 text-sm text-slate-600">
-            <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+            <span className="inline-block h-2 w-2 rounded-full bg-violet-500" />
             {e}
           </div>
         ))}
@@ -181,10 +181,10 @@ function Features() {
         {mock.features.map((f) => {
           const Icon = ICONS[f.icon] || Check;
           return (
-            <Card key={f.title} className="group relative overflow-hidden">
+            <Card key={f.title} className="group relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base font-bold">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-200">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-violet-50 to-rose-50 text-violet-700 ring-1 ring-violet-200">
                     <Icon className="h-5 w-5" />
                   </span>
                   {f.title}
@@ -193,7 +193,7 @@ function Features() {
               <CardContent>
                 <p className="text-sm text-slate-600">{f.description}</p>
               </CardContent>
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-teal-100" />
+              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-rose-100" />
             </Card>
           );
         })}
@@ -211,10 +211,10 @@ function HowItWorks() {
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         {mock.howItWorks.map((s) => (
-          <Card key={s.step}>
+          <Card key={s.step} className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader>
               <CardTitle className="text-base font-bold flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-white text-sm">{s.step}</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-white text-sm">{s.step}</span>
                 {s.title}
               </CardTitle>
             </CardHeader>
@@ -240,8 +240,8 @@ function Screenshots() {
           <CarouselContent>
             {mock.screenshots.map((src, i) => (
               <CarouselItem key={src}>
-                <div className="overflow-hidden rounded-xl border bg-white/60 shadow" style={{backdropFilter:"blur(12px)"}}>
-                  <div className="aspect-[16/9] w-full">
+                <div className="overflow-hidden rounded-xl border bg-white/60 shadow relative" style={{backdropFilter:"blur(12px)"}}>
+                  <div className="aspect-[16/9] w-full relative">
                     <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
                     <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
                   </div>
@@ -279,16 +279,16 @@ function FAQ() {
 
 function CTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden bg-teal-700 py-14 text-white">
-      <div className="absolute inset-0 opacity-20" style={{background:"radial-gradient(600px 200px at 20% 20%, rgba(255,255,255,0.6), transparent), radial-gradient(600px 200px at 80% 80%, rgba(255,255,255,0.4), transparent)"}} />
+    <section id="privacy" className="relative overflow-hidden py-14 text-white">
+      <div className="absolute inset-0 animate-gradient-slow" style={{background:"var(--grad-cta)"}} />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-8 md:grid-cols-3">
           <div className="md:col-span-2">
             <h3 className="text-2xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-2 max-w-2xl text-teal-50">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
+            <p className="mt-2 max-w-2xl text-white/85">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
           </div>
           <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="bg-white text-teal-800 hover:bg-teal-50">
+            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90">
               Add to Chrome <ChevronRight className="h-4 w-4" />
             </Button>
           </div>

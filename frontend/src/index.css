@@ -17,54 +17,54 @@ body {
 
 h1, h2, h3, .font-display { font-family: Manrope, Inter, ui-sans-serif; }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
-}
+code { font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace; }
 
+/* Brand Palette derived from logo (deep navy + lilac→rose accents) */
 @layer base {
   :root {
+        /* Base surfaces */
         --background: 0 0% 100%;
-        --foreground: 222 47% 11%;
+        --foreground: 223 54% 11%; /* deep navy */
         --card: 0 0% 100%;
-        --card-foreground: 222 47% 11%;
+        --card-foreground: 223 54% 11%;
         --popover: 0 0% 100%;
-        --popover-foreground: 222 47% 11%;
-        --primary: 173 72% 32%; /* teal-600 */
+        --popover-foreground: 223 54% 11%;
+        /* Primary is deep navy (buttons/links), accents use gradients in sections */
+        --primary: 226 45% 24%; /* ~#1f2a44 */
         --primary-foreground: 0 0% 98%;
-        --secondary: 210 40% 96.1%;
-        --secondary-foreground: 222 47% 11%;
-        --muted: 210 40% 96.1%;
-        --muted-foreground: 215 16% 46%;
-        --accent: 210 40% 96.1%;
-        --accent-foreground: 222 47% 11%;
-        --destructive: 0 84.2% 60.2%;
+        --secondary: 260 40% 96%; /* lavender surface */
+        --secondary-foreground: 223 54% 11%;
+        --muted: 260 40% 96%;
+        --muted-foreground: 219 16% 46%;
+        --accent: 260 40% 96%;
+        --accent-foreground: 223 54% 11%;
+        --destructive: 352 84% 60%;
         --destructive-foreground: 0 0% 98%;
-        --border: 214 32% 91%;
-        --input: 214 32% 91%;
-        --ring: 222 47% 11%;
+        --border: 220 32% 91%;
+        --input: 220 32% 91%;
+        --ring: 223 54% 11%;
         --radius: 0.75rem;
     }
   .dark {
-        --background: 222 47% 5%;
+        --background: 223 54% 6%;
         --foreground: 0 0% 98%;
-        --card: 222 47% 8%;
+        --card: 223 54% 9%;
         --card-foreground: 0 0% 98%;
-        --popover: 222 47% 8%;
+        --popover: 223 54% 9%;
         --popover-foreground: 0 0% 98%;
-        --primary: 173 72% 38%;
+        --primary: 226 45% 34%;
         --primary-foreground: 210 40% 98%;
-        --secondary: 222 47% 12%;
+        --secondary: 260 40% 15%;
         --secondary-foreground: 0 0% 98%;
-        --muted: 222 47% 12%;
-        --muted-foreground: 215 16% 65%;
-        --accent: 222 47% 12%;
+        --muted: 260 40% 15%;
+        --muted-foreground: 220 12% 70%;
+        --accent: 260 40% 15%;
         --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
+        --destructive: 352 62% 34%;
         --destructive-foreground: 0 0% 98%;
-        --border: 222 47% 12%;
-        --input: 222 47% 12%;
-        --ring: 210 40% 83.1%;
+        --border: 223 42% 15%;
+        --input: 223 42% 15%;
+        --ring: 260 40% 83%;
     }
 }
 
@@ -73,9 +73,29 @@ code {
   body { @apply bg-background text-foreground; }
 }
 
-/* Subtle selection + link hovers */
-::selection { background: rgba(13,148,136,0.2); }
+/* Selection + subtle link hovers */
+::selection { background: rgba(245, 136, 180, 0.25); } /* rose tint */
 a { transition: color .2s ease; }
+
+/* Decorative gradients (kept light, <20% area rule) */
+:root {
+  --grad-hero: linear-gradient(135deg, rgba(237,233,254,0.9), rgba(255,228,230,0.75));
+  --grad-cta: linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%);
+}
+
+/* Minimal animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-float-slow { animation: float 6s ease-in-out infinite; }
+.animate-gradient-slow { background-size: 200% 200%; animation: gradientShift 12s ease-in-out infinite; }
 
 /* Reduce motion respects */
 @media (prefers-reduced-motion: reduce) {
