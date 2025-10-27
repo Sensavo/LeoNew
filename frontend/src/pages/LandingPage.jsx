@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import BrandBadge from "@/components/BrandBadge";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,15 +33,6 @@ export default function LandingPage() {
     toast("Opening Chrome Web Store…", { description: "Thanks for supporting Image Searcher" });
   };
 
-  const onCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(mock.chromeWebStoreUrl);
-      toast("Link copied", { description: "Share it with your team or friends" });
-    } catch (e) {
-      toast("Copy failed", { description: "Your browser blocked access to clipboard" });
-    }
-  };
-
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
@@ -56,7 +48,7 @@ export default function LandingPage() {
       <Header onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
 
       <main>
-        <Hero onAddToChrome={onAddToChrome} onCopyLink={onCopyLink} onOpenVideo={() => setOpen(true)} />
+        <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Features />
         <HowItWorks />
@@ -112,7 +104,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
   );
 }
 
-function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
+function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="relative">
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -129,12 +121,11 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
             {mock.hero}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button onClick={onAddToChrome} className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_10px_30px_-10px_rgba(31,42,68,.6)]">
               Add to Chrome
               <ExternalLink className="h-4 w-4" />
             </Button>
             <Button variant="outline" onClick={onOpenVideo}><Play className="h-4 w-4" /> Watch tutorial</Button>
-            <Button variant="ghost" onClick={onCopyLink}>Copy store link</Button>
           </div>
           <p className="mt-3 text-sm text-slate-500 max-w-lg">Supports Google, Bing, Yandex, Baidu, TinEye and more. Free to install.</p>
         </div>
@@ -142,7 +133,7 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
         <div className="relative">
           <div className="relative z-10 overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
             <div className="aspect-[16/10] w-full relative">
-              <img src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
+              <img referrerPolicy="no-referrer" crossOrigin="anonymous" src={mock.screenshots[0]} alt="Context menu reverse image search" className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
               <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
             </div>
           </div>
@@ -156,13 +147,11 @@ function Hero({ onAddToChrome, onCopyLink, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} className="border-y border-slate-200/70 bg-white/60 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 overflow-x-auto">
+    <section ref={ref} className="relative border-y border-slate-200/70 bg-white/60 backdrop-blur">
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" style={{background:"linear-gradient(90deg, rgba(155,93,229,0.06), rgba(241,91,181,0.06))"}} />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 overflow-x-auto">
         {mock.engines.map((e) => (
-          <div key={e} className="flex items-center gap-2 text-sm text-slate-600">
-            <span className="inline-block h-2 w-2 rounded-full bg-violet-500" />
-            {e}
-          </div>
+          <BrandBadge key={e} name={e} />
         ))}
       </div>
     </section>
@@ -242,7 +231,7 @@ function Screenshots() {
               <CarouselItem key={src}>
                 <div className="overflow-hidden rounded-xl border bg-white/60 shadow relative" style={{backdropFilter:"blur(12px)"}}>
                   <div className="aspect-[16/9] w-full relative">
-                    <img src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
+                    <img referrerPolicy="no-referrer" crossOrigin="anonymous" src={src} alt={`Image Searcher screenshot ${i + 1}`} className="h-full w-full object-cover" onError={(e)=>{e.currentTarget.style.display='none';}} />
                     <div className="absolute inset-0 grid place-items-center bg-slate-50 text-slate-400">Screenshot preview</div>
                   </div>
                 </div>
@@ -279,16 +268,17 @@ function FAQ() {
 
 function CTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden py-14 text-white">
-      <div className="absolute inset-0 animate-gradient-slow" style={{background:"var(--grad-cta)"}} />
+    <section id="privacy" className="relative overflow-hidden py-16 text-white">
+      <div className="absolute inset-0 animate-gradient-slow" style={{background:"linear-gradient(135deg, rgba(155,93,229,1) 0%, rgba(241,91,181,1) 100%)"}} />
+      <div className="absolute -inset-x-32 -bottom-24 h-48 opacity-40" style={{background:"radial-gradient(600px 120px at 40% 0%, rgba(255,255,255,.6), transparent)"}} />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-8 md:grid-cols-3">
           <div className="md:col-span-2">
-            <h3 className="text-2xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-2 max-w-2xl text-white/85">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
+            <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+            <p className="mt-2 max-w-2xl text-white/90">Selected images are sent only to the service you choose for searching. Review details in our privacy policy.</p>
           </div>
           <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90">
+            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_20px_60px_-15px_rgba(241,91,181,.55)]">
               Add to Chrome <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
