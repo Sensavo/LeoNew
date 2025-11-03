@@ -17,6 +17,9 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 
 :root{ --grad-hero: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); --grad-cta: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); }
 
+/* subtle noise data-url for banding‑free gradients */
+.noise-overlay{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="120" height="120" filter="url(%23n)" opacity="0.05"/></svg>')}
+
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .animate-gradient-slow{background-size:200% 200%;animation:gradientShift 12s ease-in-out infinite}
 

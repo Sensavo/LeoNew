@@ -1,9 +1,10 @@
 import React, { useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
+import ModeChips from "@/components/ModeChips";
+import StickyInstallBar from "@/components/StickyInstallBar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -12,8 +13,6 @@ import { mock } from "@/mock";
 import { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch, ChevronRight, ExternalLink, Play } from "lucide-react";
 
 const ICONS = { Check, MousePointerClick, ShieldCheck, Grid, ScanSearch };
-
-const NOISE_BG = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><filter id=\"n\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" stitchTiles=\"stitch\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter><rect width=\"120\" height=\"120\" filter=\"url(%23n)\" opacity=\"0.05\"/></svg>')";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -35,17 +34,15 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Header onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
-
       <main>
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
-        <Features />
-        <HowItWorks />
+        <FeatureBillboard />
         <Screenshots />
         <FAQ />
         <CTA onAddToChrome={onAddToChrome} />
       </main>
-
+      <StickyInstallBar onInstall={onAddToChrome} />
       <Footer />
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -95,28 +92,21 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
-    <section className="relative overflow-hidden" style={{background:"linear-gradient(135deg, #9b5de5 0%, #f15bb5 100%)"}}>
-      <div className="absolute inset-0 pointer-events-none" style={{backgroundImage: `${NOISE_BG}, repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0px, rgba(255,255,255,.06) 2px, transparent 2px, transparent 6px)`}} />
+    <section id="hero-section" className="relative overflow-hidden" style={{background:"var(--grad-hero)"}}>
+      <div className="absolute inset-0 noise-overlay" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pb-28 md:pt-28">
         <div>
           <Badge className="mb-5 bg-white/20 text-white ring-1 ring-white/40">New</Badge>
           <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
-          <p className="mt-5 max-w-xl text-white/85 text-lg">
-            {mock.hero}
-          </p>
+          <p className="mt-5 max-w-xl text-white/85 text-lg">{mock.hero}</p>
+          <div className="mt-6"><ModeChips /></div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_18px_50px_-12px_rgba(255,255,255,.6)]">
-              Add to Chrome
-              <ExternalLink className="h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="border-white/50 text-white hover:bg-white/10">
-              <Play className="h-4 w-4" /> Watch tutorial
-            </Button>
+            <Button size="lg" onClick={onAddToChrome} className="bg-white text-slate-900 hover:bg-white/90 shadow-[0_18px_50px_-12px_rgba(255,255,255,.6)]">Add to Chrome<ExternalLink className="h-4 w-4" /></Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="border-white/50 text-white hover:bg-white/10"><Play className="h-4 w-4" /> Watch tutorial</Button>
           </div>
         </div>
-
         <div className="relative">
           <div className="relative z-10 overflow-hidden rounded-2xl border border-white/20 bg-white/80 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
             <div className="aspect-[16/10] w-full relative">
@@ -132,7 +122,6 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
     <section ref={ref} className="relative border-y border-slate-200/70 bg-white">
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-60" style={{background:"linear-gradient(90deg, rgba(155,93,229,0.06), rgba(241,91,181,0.06))"}} />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-6 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
@@ -142,19 +131,18 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   );
 });
 
-function Features() {
+function FeatureBillboard() {
   return (
     <section id="features" className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-12">
-        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Key features</h2>
-        <p className="mt-3 max-w-2xl text-slate-600">Purpose‑built for researchers, journalists, and creators who need fast, accurate reverse image search.</p>
+        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Built for speed and accuracy</h2>
+        <p className="mt-3 max-w-2xl text-slate-600">Best-in-class workflows for fact-checkers, researchers and creators.</p>
       </div>
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {mock.features.map((f) => {
+      <div className="grid gap-6 md:grid-cols-3">
+        {mock.features.slice(0,3).map((f) => {
           const Icon = ICONS[f.icon] || Check;
           return (
-            <div key={f.title} className="relative rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+            <div key={f.title} className="rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
               <div className="flex items-start gap-4">
                 <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-violet-500 to-rose-500 text-white grid place-items-center shadow-sm">
                   <Icon className="h-6 w-6" />
@@ -168,27 +156,22 @@ function Features() {
           );
         })}
       </div>
+      <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <Stat title="Engines" value="30+" note="configurable" />
+        <Stat title="Avg. clicks" value="2" note="to launch a search" />
+        <Stat title="Modes" value="4" note="URL, File, Capture, Browse" />
+      </div>
     </section>
   );
 }
 
-function HowItWorks() {
+function Stat({ title, value, note }) {
   return (
-    <section id="how" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-10">
-        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>How it works</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">Three simple steps to run a reverse image search anywhere on the web.</p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        {mock.howItWorks.map((s) => (
-          <div key={s.step} className="relative rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-            <div className="text-sm font-bold inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-white mr-3 align-top">{s.step}</div>
-            <span className="font-bold text-base">{s.title}</span>
-            <p className="mt-3 text-sm text-slate-600">{s.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <div className="rounded-2xl border bg-white p-6 text-center shadow-sm">
+      <div className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>{value}</div>
+      <div className="mt-1 text-sm font-semibold text-slate-800">{title}</div>
+      <div className="text-xs text-slate-500">{note}</div>
+    </div>
   );
 }
 
@@ -244,8 +227,8 @@ function FAQ() {
 function CTA({ onAddToChrome }) {
   return (
     <section id="privacy" className="relative overflow-hidden py-20 text-white">
-      <div className="absolute inset-0 animate-gradient-slow" style={{background:"linear-gradient(135deg, rgba(155,93,229,1) 0%, rgba(241,91,181,1) 100%)"}} />
-      <div className="absolute inset-0 pointer-events-none" style={{backgroundImage: `${NOISE_BG}, repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 2px, transparent 2px, transparent 6px)`}} />
+      <div className="absolute inset-0 animate-gradient-slow" style={{background:"var(--grad-cta)"}} />
+      <div className="absolute inset-0 noise-overlay" />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-10 md:grid-cols-3">
           <div className="md:col-span-2">
