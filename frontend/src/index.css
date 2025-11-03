@@ -10,14 +10,12 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Rob
 h1,h2,h3,.font-display{font-family:Manrope,Inter,ui-sans-serif}
 code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 
-@layer base{ :root{--background:0 0% 100%;--foreground:223 54% 11%;--card:0 0% 100%;--card-foreground:223 54% 11%;--popover:0 0% 100%;--popover-foreground:223 54% 11%;--primary:226 45% 24%;--primary-foreground:0 0% 98%;--secondary:260 40% 96%;--secondary-foreground:223 54% 11%;--muted:260 40% 96%;--muted-foreground:219 16% 46%;--accent:260 40% 96%;--accent-foreground:223 54% 11%;--destructive:352 84% 60%;--destructive-foreground:0 0% 98%;--border:220 32% 91%;--input:220 32% 91%;--ring:223 54% 11%;--radius:.75rem} .dark{--background:223 54% 6%;--foreground:0 0% 98%;--card:223 54% 9%;--card-foreground:0 0% 98%;--popover:223 54% 9%;--popover-foreground:0 0% 98%;--primary:226 45% 34%;--primary-foreground:210 40% 98%;--secondary:260 40% 15%;--secondary-foreground:0 0% 98%;--muted:260 40% 15%;--muted-foreground:220 12% 70%;--accent:260 40% 15%;--accent-foreground:0 0% 98%;--destructive:352 62% 34%;--destructive-foreground:0 0% 98%;--border:223 42% 15%;--input:223 42% 15%;--ring:260 40% 83%} }
+@layer base{ :root{--background:0 0% 100%;--foreground:223 54% 11%;--card:0 0% 100%;--card-foreground:223 54% 11%;--popover:0 0% 100%;--popover-foreground:223 54% 11%;--primary:226 45% 24%;--primary-foreground:0 0% 98%;--secondary:260 40% 96%;--secondary-foreground:223 54% 11%;--muted:260 40% 96%;--muted-foreground:219 16% 46%;--accent:260 40% 96%;--accent-foreground:223 54% 11%;--destructive:352 84% 60%;--destructive-foreground:0 0% 98%;--border:220 32% 91%;--input:220 32% 91%;--ring:223 54% 11%;--radius:.75rem;--grad-hero: linear-gradient(135deg,#0f172a 0%,#1f2a44 100%);--grad-cta: linear-gradient(135deg,#0e7490 0%,#06b6d4 100%);} .dark{--background:223 54% 6%;--foreground:0 0% 98%;--card:223 54% 9%;--card-foreground:0 0% 98%;--popover:223 54% 9%;--popover-foreground:0 0% 98%;--primary:226 45% 34%;--primary-foreground:210 40% 98%;--secondary:260 40% 15%;--secondary-foreground:0 0% 98%;--muted:260 40% 15%;--muted-foreground:220 12% 70%;--accent:260 40% 15%;--accent-foreground:0 0% 98%;--destructive:352 62% 34%;--destructive-foreground:0 0% 98%;--border:223 42% 15%;--input:223 42% 15%;--ring:260 40% 83%;--grad-hero: linear-gradient(135deg,#0b1220 0%,#111827 100%);--grad-cta: linear-gradient(135deg,#0e7490 0%,#22d3ee 100%);} }
 @layer base{ *{@apply border-border} body{@apply bg-background text-foreground} }
 
-::selection{background:rgba(245,136,180,.25)} a{transition:color .2s ease}
+::selection{background:rgba(14,116,144,.25)} a{transition:color .2s ease}
 
-:root{ --grad-hero: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); --grad-cta: linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%); }
-
-/* subtle noise data-url for banding‑free gradients */
+/* subtle noise overlay utility to remove gradient banding */
 .noise-overlay{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="120" height="120" filter="url(%23n)" opacity="0.05"/></svg>')}
 
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
