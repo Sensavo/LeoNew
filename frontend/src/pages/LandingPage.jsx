@@ -5,11 +5,10 @@ import StickyInstallBar from "@/components/StickyInstallBar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, Check, ChevronRight } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -35,29 +34,14 @@ export default function LandingPage() {
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Showcase />
-        <FAQ />
-        <BigCTA onAddToChrome={onAddToChrome} />
+        <MetricsStrip />
+        <FAQMinimal />
+        <CleanCTA onAddToChrome={onAddToChrome} />
       </main>
       <StickyInstallBar onInstall={onAddToChrome} />
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-4xl overflow-hidden p-0">
-          <DialogHeader className="sr-only">
-            <DialogTitle>Image Searcher Tutorial</DialogTitle>
-            <DialogDescription>Embedded YouTube walkthrough</DialogDescription>
-          </DialogHeader>
-          <div className="aspect-video w-full bg-black">
-            <iframe
-              title="Image Searcher tutorial"
-              className="h-full w-full"
-              src={`https://www.youtube.com/embed/${mock.tutorialYoutubeId}?autoplay=1&rel=0`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </DialogContent>
-      </Dialog>
-      <Footer />
+      <DialogVideo open={open} setOpen={setOpen} />
+      <FooterMinimal />
     </div>
   );
 }
@@ -68,8 +52,8 @@ function Header({ onAddToChrome, onOpenVideo }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <BrandLogo />
         <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
-          <a href="#features" className="hover:text-slate-900 font-medium">Features</a>
-          <a href="#how" className="hover:text-slate-900 font-medium">How it works</a>
+          <a href="#showcase" className="hover:text-slate-900 font-medium">Showcase</a>
+          <a href="#metrics" className="hover:text-slate-900 font-medium">Highlights</a>
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
           <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
         </nav>
@@ -89,7 +73,6 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
-      {/* Angled band for a fresh look */}
       <div className="absolute -top-20 left-0 right-0 h-[70%] -z-10 rotate-[-3deg]" style={{background:"var(--grad-hero)"}} />
       <div className="absolute inset-0 -z-20 noise-overlay" />
 
@@ -101,14 +84,18 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </h1>
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
 
-          {/* Proof chips */}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-4 py-2 ring-1 ring-slate-900/10"><Zap className="h-4 w-4" /> 2‑click workflow</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 ring-1 ring-slate-200 text-slate-900"><Layers className="h-4 w-4" /> 30+ engines</span>
+          {/* Proof chips – clearly NOT buttons */}
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs ring-1 ring-slate-200">
+              <Zap className="h-3.5 w-3.5 opacity-70" /> 2‑click workflow
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-slate-700 px-3 py-1 text-xs ring-1 ring-slate-200">
+              <Layers className="h-3.5 w-3.5 opacity-70" /> 30+ engines
+            </span>
           </div>
 
-          {/* CTAs with higher contrast */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          {/* High-contrast CTAs */}
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5 shadow-[0_14px_35px_-10px_rgba(2,6,23,.45)]">
               Add to Chrome <ExternalLink className="h-5 w-5" />
             </Button>
@@ -141,7 +128,6 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   );
 });
 
-// New: Showcase section replacing the old carousel layout
 function Showcase() {
   const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
@@ -182,64 +168,70 @@ function Showcase() {
   );
 }
 
-function FAQ() {
+function MetricsStrip() {
+  const stats = [
+    { k: "Engines", v: "30+" },
+    { k: "Avg. clicks", v: "2" },
+    { k: "Modes", v: "4" },
+    { k: "Latency", v: "<1s" },
+  ];
+  return (
+    <section id="metrics" className="relative border-y">
+      <div className="absolute inset-0" style={{background:"linear-gradient(90deg, rgba(15,23,42,0.04) 0%, rgba(15,23,42,0.04) 100%)"}} />
+      <div className="relative mx-auto flex max-w-6xl items-stretch justify-between divide-x divide-slate-200 overflow-x-auto px-6">
+        {stats.map((s) => (
+          <div key={s.k} className="flex min-w-[180px] flex-col items-center justify-center gap-1 py-8">
+            <div className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>{s.v}</div>
+            <div className="text-xs uppercase tracking-wide text-slate-500">{s.k}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FAQMinimal() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-6 py-24">
-      <div className="mb-12 grid gap-6 md:grid-cols-[1fr_2fr] md:items-end">
-        <div>
-          <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
-          <p className="mt-2 max-w-md text-slate-600">If you don’t find your answer here, reach out and we’ll help.</p>
-        </div>
-        <div className="grid gap-3 md:justify-end md:text-right text-sm text-slate-600">
-          <span className="inline-flex items-center gap-2 text-slate-500"><ShieldCheck className="h-4 w-4" /> Privacy‑first</span>
-          <span className="inline-flex items-center gap-2 text-slate-500"><Zap className="h-4 w-4" /> Lightning‑fast</span>
-        </div>
+      <div className="mb-10">
+        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
       </div>
-      <div className="grid gap-8 md:grid-cols-2">
-        <div>
-          <Accordion type="single" collapsible className="w-full">
-            {mock.faqs.slice(0, Math.ceil(mock.faqs.length/2)).map((f, idx) => (
-              <AccordionItem key={idx} value={`left-${idx}`}>
-                <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
+      <div className="divide-y">
+        {mock.faqs.map((f, idx) => (
+          <div key={idx} className="py-4">
+            <Accordion type="single" collapsible>
+              <AccordionItem value={`faq-${idx}`}>
+                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">
+                  {f.q}
+                </AccordionTrigger>
                 <AccordionContent>
                   <p className="text-slate-600">{f.a}</p>
                 </AccordionContent>
               </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-        <div>
-          <Accordion type="single" collapsible className="w-full">
-            {mock.faqs.slice(Math.ceil(mock.faqs.length/2)).map((f, idx) => (
-              <AccordionItem key={idx} value={`right-${idx}`}>
-                <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent>
-                  <p className="text-slate-600">{f.a}</p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+            </Accordion>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function BigCTA({ onAddToChrome }) {
+function CleanCTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden py-24 text-white">
-      <div className="absolute inset-0 animate-gradient-slow" style={{background:"var(--grad-cta)"}} />
-      <div className="absolute inset-0 noise-overlay" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h3 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-3 max-w-2xl text-white/90">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-          </div>
-          <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-white text-slate-900 hover:bg-white/90 shadow-[0_24px_70px_-25px_rgba(0,0,0,.45)]">
-              Add to Chrome <ChevronRight className="h-5 w-5" />
-            </Button>
+    <section id="privacy" className="py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 shadow-sm">
+          <div className="absolute inset-0 -z-10" style={{background:"radial-gradient(600px 200px at 10% 0%, rgba(15,23,42,.04), transparent)"}} />
+          <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+              <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
+            </div>
+            <div className="flex items-center gap-3 md:justify-end">
+              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5 shadow-[0_24px_70px_-25px_rgba(2,6,23,.45)]">
+                Add to Chrome <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -247,7 +239,31 @@ function BigCTA({ onAddToChrome }) {
   );
 }
 
-function Footer() {
+function DialogVideo({ open, setOpen }) {
+  return (
+    <div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-4xl overflow-hidden p-0">
+          <DialogHeader className="sr-only">
+            <DialogTitle>Image Searcher Tutorial</DialogTitle>
+            <DialogDescription>Embedded YouTube walkthrough</DialogDescription>
+          </DialogHeader>
+          <div className="aspect-video w-full bg-black">
+            <iframe
+              title="Image Searcher tutorial"
+              className="h-full w-full"
+              src={`https://www.youtube.com/embed/${mock.tutorialYoutubeId}?autoplay=1&rel=0`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function FooterMinimal() {
   return (
     <footer className="border-t bg-white/90 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-4">
@@ -257,8 +273,8 @@ function Footer() {
         </div>
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Product</span>
-          <a className="text-slate-600 hover:text-slate-900" href="#features">Features</a>
           <a className="text-slate-600 hover:text-slate-900" href="#showcase">Showcase</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#metrics">Highlights</a>
           <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
