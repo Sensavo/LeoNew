@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Check } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -35,9 +35,9 @@ export default function LandingPage() {
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Showcase />
-        <HighlightsStrip />
-        <FAQMinimal />
-        <VibrantCTA onAddToChrome={onAddToChrome} />
+        <BenefitsModern />
+        <FAQClean />
+        <MinimalCTA onAddToChrome={onAddToChrome} />
       </main>
       <StickyInstallBar onInstall={onAddToChrome} />
 
@@ -70,7 +70,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
         <BrandLogo />
         <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
           <a href="#showcase" className="hover:text-slate-900 font-medium">Showcase</a>
-          <a href="#highlights" className="hover:text-slate-900 font-medium">Highlights</a>
+          <a href="#benefits" className="hover:text-slate-900 font-medium">Benefits</a>
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
           <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
         </nav>
@@ -91,11 +91,9 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute -top-20 left-0 right-0 h-[70%] -z-10 rotate-[-3deg]" style={{background:"var(--grad-hero)"}} />
-      <div className="absolute inset-0 -z-20 noise-overlay" />
-
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-20 md:grid-cols-2 md:pb-28 md:pt-28">
         <div>
-          {/* Top badges row */}
+          {/* Top row: New + chips */}
           <div className="flex flex-wrap items-center gap-2 mb-5">
             <Badge className="bg-slate-900 text-white">New</Badge>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs ring-1 ring-slate-200">
@@ -111,7 +109,6 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </h1>
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
 
-          {/* High-contrast CTAs */}
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5 shadow-[0_14px_35px_-10px_rgba(2,6,23,.45)]">
               Add to Chrome <ExternalLink className="h-5 w-5" />
@@ -185,29 +182,23 @@ function Showcase() {
   );
 }
 
-function HighlightsStrip() {
+function BenefitsModern() {
   const items = [
-    { color: "linear-gradient(135deg,#06b6d4,#0ea5e9)", v: "30+", k: "Engines", icon: Layers },
-    { color: "linear-gradient(135deg,#f59e0b,#ec4899)", v: "2", k: "Avg. clicks", icon: Zap },
-    { color: "linear-gradient(135deg,#10b981,#84cc16)", v: "4", k: "Modes", icon: Check },
-    { color: "linear-gradient(135deg,#a78bfa,#f472b6)", v: "<1s", k: "Latency", icon: ShieldCheck },
+    { icon: Zap, title: "Fast, focused workflow", desc: "Right‑click, pick engines, open — optimized for speed." },
+    { icon: ShieldCheck, title: "Privacy‑first", desc: "Only the selected image is sent to the chosen provider." },
+    { icon: Layers, title: "Modes that match context", desc: "URL, File, Capture, Browse — switch on the fly." },
   ];
   return (
-    <section id="highlights" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="grid gap-4 md:grid-cols-4">
-        {items.map(({ color, v, k, icon:Icon }) => (
-          <div key={k} className="relative overflow-hidden rounded-2xl p-5 text-white shadow">
-            <div className="absolute inset-0" style={{background: color}} />
-            <div className="absolute inset-0" style={{background:"repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0px, rgba(255,255,255,.12) 6px, transparent 6px, transparent 12px)"}} />
-            <div className="relative z-10 flex items-start gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-lg bg-white/20">
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold leading-none" style={{fontFamily:"Manrope"}}>{v}</div>
-                <div className="text-xs uppercase tracking-wide opacity-90">{k}</div>
-              </div>
-            </div>
+    <section id="benefits" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mb-10">
+        <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Why teams choose Image Searcher</h3>
+      </div>
+      <div className="grid gap-6 md:grid-cols-3">
+        {items.map(({icon:Icon,title,desc}) => (
+          <div key={title} className="rounded-2xl border bg-white p-6 shadow-sm transition-all hover:shadow-md">
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-slate-900 text-white"><Icon className="h-5 w-5" /></div>
+            <h4 className="text-lg font-bold">{title}</h4>
+            <p className="mt-2 text-sm text-slate-600">{desc}</p>
           </div>
         ))}
       </div>
@@ -215,7 +206,7 @@ function HighlightsStrip() {
   );
 }
 
-function FAQMinimal() {
+function FAQClean() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-10">
@@ -241,21 +232,21 @@ function FAQMinimal() {
   );
 }
 
-function VibrantCTA({ onAddToChrome }) {
+function MinimalCTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden py-20 text-white">
-      <div className="absolute inset-0" style={{background:"linear-gradient(135deg,#0ea5e9,#06b6d4)"}} />
-      <div className="absolute inset-0 noise-overlay" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h3 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-3 max-w-2xl text-white/90">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-          </div>
-          <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-white text-slate-900 hover:bg-white/90 shadow-[0_24px_70px_-25px_rgba(0,0,0,.45)]">
-              Add to Chrome <ChevronRight className="h-5 w-5" />
-            </Button>
+    <section id="privacy" className="py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 shadow-sm">
+          <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+              <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
+            </div>
+            <div className="flex items-center gap-3 md:justify-end">
+              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5">
+                Add to Chrome <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -274,7 +265,7 @@ function FooterMinimal() {
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Product</span>
           <a className="text-slate-600 hover:text-slate-900" href="#showcase">Showcase</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#highlights">Highlights</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#benefits">Benefits</a>
           <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
