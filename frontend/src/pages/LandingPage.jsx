@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Check } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -35,7 +35,7 @@ export default function LandingPage() {
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Showcase />
-        <BenefitsDark />
+        <FeatureRowsPro />
         <FAQDark />
         <DarkCTA onAddToChrome={onAddToChrome} />
       </main>
@@ -70,7 +70,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
         <BrandLogo />
         <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-300">
           <a href="#showcase" className="hover:text-white font-medium">Showcase</a>
-          <a href="#benefits" className="hover:text-white font-medium">Benefits</a>
+          <a href="#features" className="hover:text-white font-medium">Features</a>
           <a href="#faq" className="hover:text-white font-medium">FAQ</a>
           <a href="#privacy" className="hover:text-white font-medium">Privacy</a>
         </nav>
@@ -91,7 +91,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10" style={{background:"var(--grad-hero)"}} />
-      <div className="absolute inset-0 -z-0 noise-overlay grid-overlay" />
+      <div className="absolute inset-0 -z-0 noise-overlay grid-overlay split-accent" />
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-24 md:grid-cols-2 md:pb-28 md:pt-32">
         <div>
@@ -184,25 +184,31 @@ function Showcase() {
   );
 }
 
-function BenefitsDark() {
-  const items = [
-    { icon: Zap, title: "Fast, focused workflow", desc: "Right‑click, pick engines, open — optimized for speed." },
-    { icon: ShieldCheck, title: "Privacy‑first", desc: "Only the selected image is sent to the chosen provider." },
-    { icon: Layers, title: "Modes that match context", desc: "URL, File, Capture, Browse — switch on the fly." },
+function FeatureRowsPro() {
+  const rows = [
+    { title: "Workflow", points: ["Context‑menu launch", "Multi‑engine open", "Custom defaults"], icon: Zap },
+    { title: "Modes", points: ["URL & File", "Capture & Browse", "Clipboard paste"], icon: Layers },
+    { title: "Privacy", points: ["Selected image only", "No analytics", "Local contexts"], icon: ShieldCheck },
   ];
   return (
-    <section id="benefits" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-10">
-        <h3 className="text-3xl font-extrabold text-white" style={{fontFamily:"Manrope"}}>Why teams choose Image Searcher</h3>
-      </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        {items.map(({icon:Icon,title,desc}) => (
-          <div key={title} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm transition-all hover:shadow-md">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-slate-800 text-white"><Icon className="h-5 w-5" /></div>
-            <h4 className="text-lg font-bold text-white">{title}</h4>
-            <p className="mt-2 text-sm text-slate-300">{desc}</p>
-          </div>
-        ))}
+    <section id="features" className="mx-auto max-w-6xl px-6 py-16">
+      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+        {rows.map((r, idx) => {
+          const Icon = r.icon;
+          return (
+            <div key={r.title} className={`grid grid-cols-1 md:grid-cols-[220px_1fr] items-start gap-6 p-6 ${idx!==rows.length-1? 'hairline':''}`}>
+              <div className="flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-lg bg-slate-800 text-white"><Icon className="h-5 w-5" /></div>
+                <h4 className="text-white font-bold">{r.title}</h4>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-3">
+                {r.points.map(p => (
+                  <li key={p} className="flex items-center gap-2 text-slate-300"><Check className="h-4 w-4 text-cyan-400" /> {p}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -267,7 +273,7 @@ function FooterDark() {
         <div className="grid gap-2 text-sm">
           <span className="text-slate-200 font-semibold">Product</span>
           <a className="text-slate-400 hover:text-slate-200" href="#showcase">Showcase</a>
-          <a className="text-slate-400 hover:text-slate-200" href="#benefits">Benefits</a>
+          <a className="text-slate-400 hover:text-slate-200" href="#features">Features</a>
           <a className="text-slate-400 hover:text-slate-200" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
