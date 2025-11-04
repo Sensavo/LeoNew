@@ -35,9 +35,9 @@ export default function LandingPage() {
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Showcase />
-        <BenefitsModern />
-        <FAQClean />
-        <MinimalCTA onAddToChrome={onAddToChrome} />
+        <BenefitsDark />
+        <FAQDark />
+        <DarkCTA onAddToChrome={onAddToChrome} />
       </main>
       <StickyInstallBar onInstall={onAddToChrome} />
 
@@ -58,27 +58,27 @@ export default function LandingPage() {
           </div>
         </DialogContent>
       </Dialog>
-      <FooterMinimal />
+      <FooterDark />
     </div>
   );
 }
 
 function Header({ onAddToChrome, onOpenVideo }) {
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/85 border-b border-slate-200/60">
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/70 border-b border-slate-800">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <BrandLogo />
-        <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
-          <a href="#showcase" className="hover:text-slate-900 font-medium">Showcase</a>
-          <a href="#benefits" className="hover:text-slate-900 font-medium">Benefits</a>
-          <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
-          <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
+        <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-300">
+          <a href="#showcase" className="hover:text-white font-medium">Showcase</a>
+          <a href="#benefits" className="hover:text-white font-medium">Benefits</a>
+          <a href="#faq" className="hover:text-white font-medium">FAQ</a>
+          <a href="#privacy" className="hover:text-white font-medium">Privacy</a>
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="ghost" className="hidden sm:inline-flex" onClick={onOpenVideo}>
+          <Button variant="outline" className="hidden sm:inline-flex border-slate-700 text-slate-200 hover:bg-slate-800" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
-          <Button size="lg" onClick={onAddToChrome} className="bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5 shadow-lg">
+          <Button size="lg" onClick={onAddToChrome} className="bg-cyan-500 text-slate-900 hover:bg-cyan-400">
             Add to Chrome <ExternalLink className="h-4 w-4" />
           </Button>
         </div>
@@ -90,36 +90,38 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
-      <div className="absolute -top-20 left-0 right-0 h-[70%] -z-10 rotate-[-3deg]" style={{background:"var(--grad-hero)"}} />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-20 md:grid-cols-2 md:pb-28 md:pt-28">
+      <div className="absolute inset-0 -z-10" style={{background:"var(--grad-hero)"}} />
+      <div className="absolute inset-0 -z-0 noise-overlay grid-overlay" />
+
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-24 md:grid-cols-2 md:pb-28 md:pt-32">
         <div>
           {/* Top row: New + chips */}
-          <div className="flex flex-wrap items-center gap-2 mb-5">
-            <Badge className="bg-slate-900 text-white">New</Badge>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs ring-1 ring-slate-200">
-              <Zap className="h-3.5 w-3.5 opacity-70" /> 2‑click workflow
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <Badge className="bg-cyan-500 text-slate-900">New</Badge>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 text-slate-100 px-3 py-1 text-xs ring-1 ring-white/15 backdrop-blur">
+              <Zap className="h-3.5 w-3.5 opacity-80" /> 2‑click workflow
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-slate-700 px-3 py-1 text-xs ring-1 ring-slate-200">
-              <Layers className="h-3.5 w-3.5 opacity-70" /> 30+ engines
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 text-slate-100 px-3 py-1 text-xs ring-1 ring-white/15 backdrop-blur">
+              <Layers className="h-3.5 w-3.5 opacity-80" /> 30+ engines
             </span>
           </div>
 
-          <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl text-slate-900" style={{fontFamily:"Manrope, ui-sans-serif"}}>
+          <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
-          <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
+          <p className="mt-5 max-w-xl text-slate-300 text-lg">{mock.hero}</p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5 shadow-[0_14px_35px_-10px_rgba(2,6,23,.45)]">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-[0_14px_35px_-10px_rgba(34,211,238,.45)]">
               Add to Chrome <ExternalLink className="h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 border-slate-900 text-slate-900 hover:bg-slate-900/5">
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 border-white/30 text-white hover:bg-white/10">
               <Play className="h-5 w-5" /> Watch tutorial
             </Button>
           </div>
         </div>
         <div className="relative">
-          <div className="relative z-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
+          <div className="relative z-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
             <div className="aspect-[16/10] w-full relative">
               <img src="/images/shot1.jpg" alt="Context menu reverse image search" className="h-full w-full object-cover" />
             </div>
@@ -132,7 +134,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} className="relative border-y border-slate-200 bg-white">
+    <section ref={ref} className="relative border-y border-slate-800 bg-slate-950/60">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-6 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
@@ -148,13 +150,13 @@ function Showcase() {
     <section id="showcase" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-8 flex items-end justify-between">
         <div>
-          <h2 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
-          <p className="mt-2 text-slate-600">A glimpse of Image Searcher in real workflows.</p>
+          <h2 className="text-4xl font-extrabold text-white" style={{fontFamily:"Manrope"}}>In action</h2>
+          <p className="mt-2 text-slate-400">A glimpse of Image Searcher in real workflows.</p>
         </div>
-        <a className="text-slate-700 hover:text-slate-900 text-sm" href="#faq">See FAQ</a>
+        <a className="text-slate-300 hover:text-white text-sm" href="#faq">See FAQ</a>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2 overflow-hidden group">
+        <Card className="md:col-span-2 overflow-hidden bg-slate-900 border-slate-800 group">
           <CardContent className="p-0">
             <div className="relative aspect-[16/9]">
               <img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
@@ -162,14 +164,14 @@ function Showcase() {
           </CardContent>
         </Card>
         <div className="grid gap-6">
-          <Card className="overflow-hidden group">
+          <Card className="overflow-hidden bg-slate-900 border-slate-800 group">
             <CardContent className="p-0">
               <div className="relative aspect-[16/9]">
                 <img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
               </div>
             </CardContent>
           </Card>
-          <Card className="overflow-hidden group">
+          <Card className="overflow-hidden bg-slate-900 border-slate-800 group">
             <CardContent className="p-0">
               <div className="relative aspect-[16/9]">
                 <img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
@@ -182,7 +184,7 @@ function Showcase() {
   );
 }
 
-function BenefitsModern() {
+function BenefitsDark() {
   const items = [
     { icon: Zap, title: "Fast, focused workflow", desc: "Right‑click, pick engines, open — optimized for speed." },
     { icon: ShieldCheck, title: "Privacy‑first", desc: "Only the selected image is sent to the chosen provider." },
@@ -191,14 +193,14 @@ function BenefitsModern() {
   return (
     <section id="benefits" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-10">
-        <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Why teams choose Image Searcher</h3>
+        <h3 className="text-3xl font-extrabold text-white" style={{fontFamily:"Manrope"}}>Why teams choose Image Searcher</h3>
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         {items.map(({icon:Icon,title,desc}) => (
-          <div key={title} className="rounded-2xl border bg-white p-6 shadow-sm transition-all hover:shadow-md">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-slate-900 text-white"><Icon className="h-5 w-5" /></div>
-            <h4 className="text-lg font-bold">{title}</h4>
-            <p className="mt-2 text-sm text-slate-600">{desc}</p>
+          <div key={title} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm transition-all hover:shadow-md">
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-slate-800 text-white"><Icon className="h-5 w-5" /></div>
+            <h4 className="text-lg font-bold text-white">{title}</h4>
+            <p className="mt-2 text-sm text-slate-300">{desc}</p>
           </div>
         ))}
       </div>
@@ -206,22 +208,22 @@ function BenefitsModern() {
   );
 }
 
-function FAQClean() {
+function FAQDark() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-10">
-        <h2 className="text-4xl font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
+        <h2 className="text-4xl font-extrabold tracking-tight text-white" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
       </div>
-      <div className="divide-y">
+      <div className="divide-y divide-slate-800">
         {mock.faqs.map((f, idx) => (
           <div key={idx} className="py-4">
             <Accordion type="single" collapsible>
-              <AccordionItem value={`faq-${idx}`}>
-                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">
+              <AccordionItem value={`faq-${idx}`} className="border-slate-800">
+                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline text-slate-100">
                   {f.q}
                 </AccordionTrigger>
                 <AccordionContent>
-                  <p className="text-slate-600">{f.a}</p>
+                  <p className="text-slate-300">{f.a}</p>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -232,21 +234,21 @@ function FAQClean() {
   );
 }
 
-function MinimalCTA({ onAddToChrome }) {
+function DarkCTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 shadow-sm">
-          <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
-            <div>
-              <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-              <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-            </div>
-            <div className="flex items-center gap-3 md:justify-end">
-              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-slate-900 text-white hover:bg-slate-800 ring-1 ring-black/5">
-                Add to Chrome <ChevronRight className="h-5 w-5" />
-              </Button>
-            </div>
+    <section id="privacy" className="relative overflow-hidden py-20 text-white">
+      <div className="absolute inset-0" style={{background:"var(--grad-cta)"}} />
+      <div className="absolute inset-0 noise-overlay grid-overlay" />
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+          <div>
+            <h3 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+            <p className="mt-3 max-w-2xl text-slate-300">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
+          </div>
+          <div className="flex items-center gap-3 md:justify-end">
+            <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-[0_24px_70px_-25px_rgba(34,211,238,.45)]">
+              Add to Chrome <ChevronRight className="h-5 w-5" />
+            </Button>
           </div>
         </div>
       </div>
@@ -254,27 +256,27 @@ function MinimalCTA({ onAddToChrome }) {
   );
 }
 
-function FooterMinimal() {
+function FooterDark() {
   return (
-    <footer className="border-t bg-white/90 backdrop-blur">
+    <footer className="border-t border-slate-800 bg-slate-950/70 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <BrandLogo withText={true} />
-          <p className="mt-3 max-w-md text-sm text-slate-600">Image Searcher — rapid reverse image search for researchers, journalists and creators.</p>
+          <p className="mt-3 max-w-md text-sm text-slate-400">Image Searcher — rapid reverse image search for researchers, journalists and creators.</p>
         </div>
         <div className="grid gap-2 text-sm">
-          <span className="text-slate-900 font-semibold">Product</span>
-          <a className="text-slate-600 hover:text-slate-900" href="#showcase">Showcase</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#benefits">Benefits</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
+          <span className="text-slate-200 font-semibold">Product</span>
+          <a className="text-slate-400 hover:text-slate-200" href="#showcase">Showcase</a>
+          <a className="text-slate-400 hover:text-slate-200" href="#benefits">Benefits</a>
+          <a className="text-slate-400 hover:text-slate-200" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
-          <span className="text-slate-900 font-semibold">Legal</span>
-          <a className="text-slate-600 hover:text-slate-900" href="#privacy">Privacy</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#">Terms</a>
+          <span className="text-slate-200 font-semibold">Legal</span>
+          <a className="text-slate-400 hover:text-slate-200" href="#privacy">Privacy</a>
+          <a className="text-slate-400 hover:text-slate-200" href="#">Terms</a>
         </div>
       </div>
-      <div className="border-t py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
+      <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
     </footer>
   );
 }
