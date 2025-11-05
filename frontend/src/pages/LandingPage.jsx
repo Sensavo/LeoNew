@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Check } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -35,9 +35,9 @@ export default function LandingPage() {
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
         <Showcase />
-        <FeatureRowsPro />
-        <FAQDark />
-        <DarkCTA onAddToChrome={onAddToChrome} />
+        <FeaturesTiles />
+        <FAQClean />
+        <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
       <StickyInstallBar onInstall={onAddToChrome} />
 
@@ -58,27 +58,27 @@ export default function LandingPage() {
           </div>
         </DialogContent>
       </Dialog>
-      <FooterDark />
+      <FooterClean />
     </div>
   );
 }
 
 function Header({ onAddToChrome, onOpenVideo }) {
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/70 border-b border-slate-800">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <BrandLogo />
-        <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-300">
-          <a href="#showcase" className="hover:text-white font-medium">Showcase</a>
-          <a href="#features" className="hover:text-white font-medium">Features</a>
-          <a href="#faq" className="hover:text-white font-medium">FAQ</a>
-          <a href="#privacy" className="hover:text-white font-medium">Privacy</a>
+        <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
+          <a href="#showcase" className="hover:text-slate-900 font-medium">Showcase</a>
+          <a href="#features" className="hover:text-slate-900 font-medium">Features</a>
+          <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
+          <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="hidden sm:inline-flex border-slate-700 text-slate-200 hover:bg-slate-800" onClick={onOpenVideo}>
+          <Button variant="outline" className="hidden sm:inline-flex border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
-          <Button size="lg" onClick={onAddToChrome} className="bg-cyan-500 text-slate-900 hover:bg-cyan-400">
+          <Button size="lg" onClick={onAddToChrome} className="bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full px-5">
             Add to Chrome <ExternalLink className="h-4 w-4" />
           </Button>
         </div>
@@ -90,38 +90,36 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10" style={{background:"var(--grad-hero)"}} />
-      <div className="absolute inset-0 -z-0 noise-overlay grid-overlay split-accent" />
-
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-24 md:grid-cols-2 md:pb-28 md:pt-32">
+      <div className="absolute inset-0 -z-10 wave-bg" />
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
-          {/* Top row: New + chips */}
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <Badge className="bg-cyan-500 text-slate-900">New</Badge>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 text-slate-100 px-3 py-1 text-xs ring-1 ring-white/15 backdrop-blur">
-              <Zap className="h-3.5 w-3.5 opacity-80" /> 2‑click workflow
+          {/* Top: New + chips */}
+          <div className="flex flex-wrap items-center gap-2 mb-5">
+            <Badge className="bg-[#4F90F1] text-white">New</Badge>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]">
+              <Zap className="h-3.5 w-3.5" /> 2‑click workflow
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 text-slate-100 px-3 py-1 text-xs ring-1 ring-white/15 backdrop-blur">
-              <Layers className="h-3.5 w-3.5 opacity-80" /> 30+ engines
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]">
+              <Layers className="h-3.5 w-3.5" /> 30+ engines
             </span>
           </div>
 
-          <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl text-white" style={{fontFamily:"Manrope, ui-sans-serif"}}>
+          <h1 className="font-extrabold tracking-tight text-[44px] md:text-[56px] leading-[1.05] text-slate-900" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
-          <p className="mt-5 max-w-xl text-slate-300 text-lg">{mock.hero}</p>
+          <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-[0_14px_35px_-10px_rgba(34,211,238,.45)]">
+            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-[0_12px_30px_rgba(79,144,241,.25)]">
               Add to Chrome <ExternalLink className="h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 border-white/30 text-white hover:bg-white/10">
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]">
               <Play className="h-5 w-5" /> Watch tutorial
             </Button>
           </div>
         </div>
         <div className="relative">
-          <div className="relative z-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-2xl" style={{backdropFilter:"blur(16px)"}}>
+          <div className="relative z-10 overflow-hidden rounded-2xl border bg-white soft-shadow">
             <div className="aspect-[16/10] w-full relative">
               <img src="/images/shot1.jpg" alt="Context menu reverse image search" className="h-full w-full object-cover" />
             </div>
@@ -134,8 +132,8 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} className="relative border-y border-slate-800 bg-slate-950/60">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-6 overflow-x-auto">
+    <section ref={ref} className="relative border-y bg-white/70">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-5 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
         ))}
@@ -147,89 +145,68 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
 function Showcase() {
   const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
-    <section id="showcase" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-8 flex items-end justify-between">
+    <section id="showcase" className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mb-6 flex items-end justify-between">
         <div>
-          <h2 className="text-4xl font-extrabold text-white" style={{fontFamily:"Manrope"}}>In action</h2>
-          <p className="mt-2 text-slate-400">A glimpse of Image Searcher in real workflows.</p>
+          <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
+          <p className="mt-2 text-slate-600">A glimpse of Image Searcher in real workflows.</p>
         </div>
-        <a className="text-slate-300 hover:text-white text-sm" href="#faq">See FAQ</a>
+        <a className="text-[#4F90F1] hover:underline text-sm" href="#faq">See FAQ</a>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2 overflow-hidden bg-slate-900 border-slate-800 group">
+        <Card className="md:col-span-2 overflow-hidden soft-shadow">
           <CardContent className="p-0">
             <div className="relative aspect-[16/9]">
-              <img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+              <img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" />
             </div>
           </CardContent>
         </Card>
         <div className="grid gap-6">
-          <Card className="overflow-hidden bg-slate-900 border-slate-800 group">
-            <CardContent className="p-0">
-              <div className="relative aspect-[16/9]">
-                <img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="overflow-hidden bg-slate-900 border-slate-800 group">
-            <CardContent className="p-0">
-              <div className="relative aspect-[16/9]">
-                <img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
-              </div>
-            </CardContent>
-          </Card>
+          <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+          <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
         </div>
       </div>
     </section>
   );
 }
 
-function FeatureRowsPro() {
-  const rows = [
-    { title: "Workflow", points: ["Context‑menu launch", "Multi‑engine open", "Custom defaults"], icon: Zap },
-    { title: "Modes", points: ["URL & File", "Capture & Browse", "Clipboard paste"], icon: Layers },
-    { title: "Privacy", points: ["Selected image only", "No analytics", "Local contexts"], icon: ShieldCheck },
+function FeaturesTiles() {
+  const items = [
+    { icon: Zap, title: "Faster workflow", desc: "Right‑click, pick engines, open — optimized for speed." },
+    { icon: ShieldCheck, title: "Privacy‑first", desc: "Only the selected image is sent to your chosen provider." },
+    { icon: Layers, title: "Four modes", desc: "URL, File, Capture, Browse — switch on the fly." },
   ];
   return (
     <section id="features" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-        {rows.map((r, idx) => {
-          const Icon = r.icon;
-          return (
-            <div key={r.title} className={`grid grid-cols-1 md:grid-cols-[220px_1fr] items-start gap-6 p-6 ${idx!==rows.length-1? 'hairline':''}`}>
-              <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-lg bg-slate-800 text-white"><Icon className="h-5 w-5" /></div>
-                <h4 className="text-white font-bold">{r.title}</h4>
-              </div>
-              <ul className="grid gap-2 sm:grid-cols-3">
-                {r.points.map(p => (
-                  <li key={p} className="flex items-center gap-2 text-slate-300"><Check className="h-4 w-4 text-cyan-400" /> {p}</li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+      <div className="grid gap-6 md:grid-cols-3">
+        {items.map(({icon:Icon,title,desc}) => (
+          <div key={title} className="rounded-2xl border bg-white p-6 soft-shadow">
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
+            <h4 className="text-lg font-bold">{title}</h4>
+            <p className="mt-2 text-sm text-slate-600">{desc}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function FAQDark() {
+function FAQClean() {
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-6 py-24">
-      <div className="mb-10">
-        <h2 className="text-4xl font-extrabold tracking-tight text-white" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
+    <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mb-8">
+        <h2 className="text-[40px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
       </div>
-      <div className="divide-y divide-slate-800">
+      <div className="divide-y">
         {mock.faqs.map((f, idx) => (
           <div key={idx} className="py-4">
             <Accordion type="single" collapsible>
-              <AccordionItem value={`faq-${idx}`} className="border-slate-800">
-                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline text-slate-100">
+              <AccordionItem value={`faq-${idx}`}>
+                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">
                   {f.q}
                 </AccordionTrigger>
                 <AccordionContent>
-                  <p className="text-slate-300">{f.a}</p>
+                  <p className="text-slate-600">{f.a}</p>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -240,21 +217,22 @@ function FAQDark() {
   );
 }
 
-function DarkCTA({ onAddToChrome }) {
+function PrimaryCTA({ onAddToChrome }) {
   return (
-    <section id="privacy" className="relative overflow-hidden py-20 text-white">
-      <div className="absolute inset-0" style={{background:"var(--grad-cta)"}} />
-      <div className="absolute inset-0 noise-overlay grid-overlay" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h3 className="text-4xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-            <p className="mt-3 max-w-2xl text-slate-300">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-          </div>
-          <div className="flex items-center gap-3 md:justify-end">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-[0_24px_70px_-25px_rgba(34,211,238,.45)]">
-              Add to Chrome <ChevronRight className="h-5 w-5" />
-            </Button>
+    <section id="privacy" className="py-16">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow">
+          <div className="absolute inset-0 -z-10 wave-bg opacity-40" />
+          <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+              <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
+            </div>
+            <div className="flex items-center gap-3 md:justify-end">
+              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full">
+                Add to Chrome <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -262,27 +240,27 @@ function DarkCTA({ onAddToChrome }) {
   );
 }
 
-function FooterDark() {
+function FooterClean() {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950/70 backdrop-blur">
+    <footer className="border-t bg-white/80 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <BrandLogo withText={true} />
-          <p className="mt-3 max-w-md text-sm text-slate-400">Image Searcher — rapid reverse image search for researchers, journalists and creators.</p>
+          <p className="mt-3 max-w-md text-sm text-slate-600">Image Searcher — rapid reverse image search for researchers, journalists and creators.</p>
         </div>
         <div className="grid gap-2 text-sm">
-          <span className="text-slate-200 font-semibold">Product</span>
-          <a className="text-slate-400 hover:text-slate-200" href="#showcase">Showcase</a>
-          <a className="text-slate-400 hover:text-slate-200" href="#features">Features</a>
-          <a className="text-slate-400 hover:text-slate-200" href="#faq">FAQ</a>
+          <span className="text-slate-900 font-semibold">Product</span>
+          <a className="text-slate-600 hover:text-slate-900" href="#showcase">Showcase</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#features">Features</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
-          <span className="text-slate-200 font-semibold">Legal</span>
-          <a className="text-slate-400 hover:text-slate-200" href="#privacy">Privacy</a>
-          <a className="text-slate-400 hover:text-slate-200" href="#">Terms</a>
+          <span className="text-slate-900 font-semibold">Legal</span>
+          <a className="text-slate-600 hover:text-slate-900" href="#privacy">Privacy</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#">Terms</a>
         </div>
       </div>
-      <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
+      <div className="border-t py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
     </footer>
   );
 }

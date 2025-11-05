@@ -4,13 +4,13 @@ export const BrandBadge = ({ name }) => {
   const slug = (name || "").toLowerCase().replace(/\s+/g, "");
   const iconUrl = `/brands/${slug}.svg`;
   const [hover, setHover] = React.useState(false);
-  const color = hover ? "#E2E8F0" : "#94A3B8"; // slate-200 -> slate-400 for dark surfaces
+  const color = hover ? "#4F90F1" : "#64748B"; // hover to primary
 
   return (
-    <div className="flex items-center gap-3 text-base" title={name} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
-      <span className="inline-flex items-center justify-center h-9 w-9 rounded-full ring-1 ring-slate-700 bg-slate-900/60 shadow-sm backdrop-blur" style={{WebkitBackdropFilter:'blur(8px)'}}>
+    <div className="flex items-center gap-3 text-sm" title={name} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
+      <span className="inline-flex items-center justify-center h-8 w-8 rounded-full ring-1 ring-slate-200 bg-white shadow-sm">
         <span
-          className="h-5 w-5"
+          className="h-4 w-4"
           style={{
             backgroundColor: color,
             WebkitMaskImage: `url(${iconUrl})`,
@@ -25,7 +25,7 @@ export const BrandBadge = ({ name }) => {
           }}
         />
       </span>
-      <span className="text-slate-200 font-semibold">{name}</span>
+      <span className="text-slate-700 font-medium">{name}</span>
     </div>
   );
 };

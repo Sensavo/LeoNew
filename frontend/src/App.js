@@ -27,7 +27,7 @@ const Home = () => {
 
 function App() {
   return (
-    <div className="dark min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />}>
