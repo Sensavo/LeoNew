@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
+import DeviceFrame from "@/components/DeviceFrame";
+import EngineTabs from "@/components/EngineTabs";
 import StickyInstallBar from "@/components/StickyInstallBar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Check } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -34,11 +36,15 @@ export default function LandingPage() {
       <main>
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
+        <ModesGrid />
+        <EngineCompare />
         <Showcase />
-        <FeaturesTiles />
+        <WorkflowSteps />
+        <PrivacyStripe />
         <FAQClean />
         <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
+
       <StickyInstallBar onInstall={onAddToChrome} />
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -58,6 +64,7 @@ export default function LandingPage() {
           </div>
         </DialogContent>
       </Dialog>
+
       <FooterClean />
     </div>
   );
@@ -69,10 +76,10 @@ function Header({ onAddToChrome, onOpenVideo }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <BrandLogo />
         <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
-          <a href="#showcase" className="hover:text-slate-900 font-medium">Showcase</a>
-          <a href="#features" className="hover:text-slate-900 font-medium">Features</a>
+          <a href="#modes" className="hover:text-slate-900 font-medium">Modes</a>
+          <a href="#engines" className="hover:text-slate-900 font-medium">Engines</a>
+          <a href="#workflow" className="hover:text-slate-900 font-medium">Workflow</a>
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
-          <a href="#privacy" className="hover:text-slate-900 font-medium">Privacy</a>
         </nav>
         <div className="flex items-center gap-3">
           <Button variant="outline" className="hidden sm:inline-flex border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]" onClick={onOpenVideo}>
@@ -91,39 +98,37 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-16 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
-          {/* Top: New + chips */}
           <div className="flex flex-wrap items-center gap-2 mb-5">
             <Badge className="bg-[#4F90F1] text-white">New</Badge>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]">
-              <Zap className="h-3.5 w-3.5" /> 2‑click workflow
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]">
-              <Layers className="h-3.5 w-3.5" /> 30+ engines
-            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]"><Zap className="h-3.5 w-3.5" /> 2‑click workflow</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]"><Layers className="h-3.5 w-3.5" /> 30+ engines</span>
           </div>
-
           <h1 className="font-extrabold tracking-tight text-[44px] md:text-[56px] leading-[1.05] text-slate-900" style={{fontFamily:"Manrope, ui-sans-serif"}}>
             Discover, verify, and explore with Image Searcher
           </h1>
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
-
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-[0_12px_30px_rgba(79,144,241,.25)]">
-              Add to Chrome <ExternalLink className="h-5 w-5" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]">
-              <Play className="h-5 w-5" /> Watch tutorial
-            </Button>
+            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-[0_12px_30px_rgba(79,144,241,.25)]">Add to Chrome <ExternalLink className="h-5 w-5" /></Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]"><Play className="h-5 w-5" /> Watch tutorial</Button>
           </div>
         </div>
         <div className="relative">
-          <div className="relative z-10 overflow-hidden rounded-2xl border bg-white soft-shadow">
-            <div className="aspect-[16/10] w-full relative">
-              <img src="/images/shot1.jpg" alt="Context menu reverse image search" className="h-full w-full object-cover" />
+          <DeviceFrame>
+            <div className="grid gap-3">
+              <h4 className="text-sm font-semibold text-slate-800">Quick launch engines</h4>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {mock.engines.slice(0,6).map((e) => (
+                  <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
+                    <input type="checkbox" defaultChecked className="accent-[#4F90F1]" />
+                    <span>{e}</span>
+                  </label>
+                ))}
+              </div>
+              <Button className="rounded-full bg-[#4F90F1] hover:bg-[#3d7fe3] text-white mt-2">Run reverse search</Button>
             </div>
-          </div>
+          </DeviceFrame>
         </div>
       </div>
     </section>
@@ -132,7 +137,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} className="relative border-y bg-white/70">
+    <section ref={ref} id="engines" className="relative border-y bg-white/70">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-5 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
@@ -142,6 +147,43 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   );
 });
 
+function ModesGrid() {
+  const modes = [
+    { icon: Link, title: "URL", desc: "Paste or select image URLs." },
+    { icon: ImageIcon, title: "File", desc: "Upload image files directly." },
+    { icon: Camera, title: "Capture", desc: "Capture from screen or clipboard." },
+    { icon: FolderOpen, title: "Browse", desc: "Pick from device library." },
+  ];
+  return (
+    <section id="modes" className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mb-6">
+        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Flexible search modes</h3>
+        <p className="text-slate-600">Choose how you start a reverse image search.</p>
+      </div>
+      <div className="grid gap-6 md:grid-cols-4">
+        {modes.map(({icon:Icon, title, desc}) => (
+          <div key={title} className="rounded-2xl border bg-white p-5 soft-shadow">
+            <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
+            <h4 className="font-bold">{title}</h4>
+            <p className="text-sm text-slate-600 mt-1">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function EngineCompare() {
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mb-6 flex items-center justify-between">
+        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Compare leading engines</h3>
+      </div>
+      <EngineTabs />
+    </section>
+  );
+}
+
 function Showcase() {
   const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
@@ -149,18 +191,12 @@ function Showcase() {
       <div className="mb-6 flex items-end justify-between">
         <div>
           <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
-          <p className="mt-2 text-slate-600">A glimpse of Image Searcher in real workflows.</p>
+          <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
         </div>
         <a className="text-[#4F90F1] hover:underline text-sm" href="#faq">See FAQ</a>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2 overflow-hidden soft-shadow">
-          <CardContent className="p-0">
-            <div className="relative aspect-[16/9]">
-              <img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" />
-            </div>
-          </CardContent>
-        </Card>
+        <Card className="md:col-span-2 overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
         <div className="grid gap-6">
           <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
           <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
@@ -170,22 +206,32 @@ function Showcase() {
   );
 }
 
-function FeaturesTiles() {
-  const items = [
-    { icon: Zap, title: "Faster workflow", desc: "Right‑click, pick engines, open — optimized for speed." },
-    { icon: ShieldCheck, title: "Privacy‑first", desc: "Only the selected image is sent to your chosen provider." },
-    { icon: Layers, title: "Four modes", desc: "URL, File, Capture, Browse — switch on the fly." },
+function WorkflowSteps() {
+  const steps = [
+    { k: "Install", v: "Add extension from Chrome Web Store" },
+    { k: "Select", v: "Right‑click image and pick engines" },
+    { k: "Review", v: "Open results and verify sources" },
   ];
   return (
-    <section id="features" className="mx-auto max-w-6xl px-6 py-16">
+    <section id="workflow" className="mx-auto max-w-6xl px-6 py-16">
       <div className="grid gap-6 md:grid-cols-3">
-        {items.map(({icon:Icon,title,desc}) => (
-          <div key={title} className="rounded-2xl border bg-white p-6 soft-shadow">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
-            <h4 className="text-lg font-bold">{title}</h4>
-            <p className="mt-2 text-sm text-slate-600">{desc}</p>
+        {steps.map((s, i) => (
+          <div key={s.k} className="rounded-2xl border bg-white p-6 soft-shadow">
+            <div className="text-[#4F90F1] text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>{i+1}</div>
+            <h4 className="mt-2 font-bold">{s.k}</h4>
+            <p className="text-sm text-slate-600 mt-1">{s.v}</p>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function PrivacyStripe() {
+  return (
+    <section className="border-y bg-white/70">
+      <div className="mx-auto max-w-6xl px-6 py-8 text-center">
+        <span className="text-sm text-slate-600">Only the selected image is sent to the chosen service for search. Review details in our privacy policy.</span>
       </div>
     </section>
   );
@@ -202,12 +248,8 @@ function FAQClean() {
           <div key={idx} className="py-4">
             <Accordion type="single" collapsible>
               <AccordionItem value={`faq-${idx}`}>
-                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent>
-                  <p className="text-slate-600">{f.a}</p>
-                </AccordionContent>
+                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionContent><p className="text-slate-600">{f.a}</p></AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
@@ -222,16 +264,14 @@ function PrimaryCTA({ onAddToChrome }) {
     <section id="privacy" className="py-16">
       <div className="mx-auto max-w-6xl px-6">
         <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow">
-          <div className="absolute inset-0 -z-10 wave-bg opacity-40" />
+          <div className="absolute inset-0 -z-10 wave-bg opacity-30" />
           <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
             <div>
               <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
               <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
             </div>
             <div className="flex items-center gap-3 md:justify-end">
-              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full">
-                Add to Chrome <ChevronRight className="h-5 w-5" />
-              </Button>
+              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full">Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
             </div>
           </div>
         </div>
@@ -250,9 +290,9 @@ function FooterClean() {
         </div>
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Product</span>
-          <a className="text-slate-600 hover:text-slate-900" href="#showcase">Showcase</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#features">Features</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#modes">Modes</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#engines">Engines</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#workflow">Workflow</a>
         </div>
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Legal</span>
