@@ -5,11 +5,10 @@ export const mock = {
   hero:
     "Reverse image search across 30+ engines. Verify sources, trace origins, and find better matches—all in two clicks.",
   subhero:
-    "Image Searcher adds a powerful right‑click and toolbar workflow for Google, Bing, Yandex, Baidu, TinEye, and more.",
+    "Image Searcher adds a powerful right‑click and toolbar workflow for Google, Bing, Baidu, TinEye and more.",
   engines: [
     "Google",
     "Bing",
-    "Yandex",
     "Baidu",
     "TinEye",
     "DuckDuckGo",
@@ -63,7 +62,7 @@ export const mock = {
   faqs: [
     {
       q: "Which engines are supported?",
-      a: "Google, Bing, Yandex, Baidu, TinEye and many more. You can enable/disable and reorder them in settings.",
+      a: "Google, Bing, Baidu, TinEye and many more. You can enable/disable and reorder them in settings.",
     },
     {
       q: "What search modes are available?",

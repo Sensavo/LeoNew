@@ -7,8 +7,8 @@ import { toast } from "@/components/ui/sonner";
 const ENGINES = [
   { name: "Google", desc: "Best-in-class coverage and speed for most searches." },
   { name: "Bing", desc: "Strong e-commerce and product matching." },
-  { name: "Yandex", desc: "Great for Eastern European web coverage." },
   { name: "TinEye", desc: "Focused reverse image index with deduping." },
+  { name: "Baidu", desc: "Useful for Chinese-language web coverage." },
 ];
 
 export const EngineTabs = () => {
