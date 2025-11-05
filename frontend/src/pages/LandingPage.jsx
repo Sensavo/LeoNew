@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Check } from "lucide-react";
+import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -39,9 +39,8 @@ export default function LandingPage() {
         <ModesGrid />
         <EngineCompare />
         <Showcase />
-        <WorkflowSteps />
-        <PrivacyStripe />
-        <FAQClean />
+        <PrivacyPanel />
+        <FAQPro />
         <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
 
@@ -206,54 +205,48 @@ function Showcase() {
   );
 }
 
-function WorkflowSteps() {
-  const steps = [
-    { k: "Install", v: "Add extension from Chrome Web Store" },
-    { k: "Select", v: "Right‑click image and pick engines" },
-    { k: "Review", v: "Open results and verify sources" },
-  ];
+function PrivacyPanel() {
   return (
-    <section id="workflow" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <div key={s.k} className="rounded-2xl border bg-white p-6 soft-shadow">
-            <div className="text-[#4F90F1] text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>{i+1}</div>
-            <h4 className="mt-2 font-bold">{s.k}</h4>
-            <p className="text-sm text-slate-600 mt-1">{s.v}</p>
-          </div>
-        ))}
+    <section className="py-10">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="rounded-2xl border bg-white p-5 soft-shadow flex flex-col md:flex-row items-start md:items-center gap-4">
+          <div className="grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><ShieldCheck className="h-5 w-5" /></div>
+          <p className="text-sm text-slate-600 flex-1">Only the selected image is sent to the chosen service for search. <a className="text-[#4F90F1] hover:underline" href="#privacy">Review our privacy policy</a>.</p>
+          <Button variant="outline" className="rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]">Privacy policy</Button>
+        </div>
       </div>
     </section>
   );
 }
 
-function PrivacyStripe() {
-  return (
-    <section className="border-y bg-white/70">
-      <div className="mx-auto max-w-6xl px-6 py-8 text-center">
-        <span className="text-sm text-slate-600">Only the selected image is sent to the chosen service for search. Review details in our privacy policy.</span>
-      </div>
-    </section>
-  );
-}
-
-function FAQClean() {
+function FAQPro() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-8">
         <h2 className="text-[40px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
+        <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
-      <div className="divide-y">
-        {mock.faqs.map((f, idx) => (
-          <div key={idx} className="py-4">
-            <Accordion type="single" collapsible>
-              <AccordionItem value={`faq-${idx}`}>
-                <AccordionTrigger className="text-left text-[17px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent><p className="text-slate-600">{f.a}</p></AccordionContent>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border bg-white p-4 soft-shadow">
+          <Accordion type="single" collapsible className="w-full">
+            {mock.faqs.slice(0, Math.ceil(mock.faqs.length/2)).map((f, idx) => (
+              <AccordionItem key={idx} value={`left-${idx}`}>
+                <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionContent><p className="text-slate-600 text-sm">{f.a}</p></AccordionContent>
               </AccordionItem>
-            </Accordion>
-          </div>
-        ))}
+            ))}
+          </Accordion>
+        </div>
+        <div className="rounded-2xl border bg-white p-4 soft-shadow">
+          <Accordion type="single" collapsible className="w-full">
+            {mock.faqs.slice(Math.ceil(mock.faqs.length/2)).map((f, idx) => (
+              <AccordionItem key={idx} value={`right-${idx}`}>
+                <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionContent><p className="text-slate-600 text-sm">{f.a}</p></AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   );
