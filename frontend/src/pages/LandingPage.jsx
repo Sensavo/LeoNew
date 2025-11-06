@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
 import DeviceFrame from "@/components/DeviceFrame";
-import EngineTabs from "@/components/EngineTabs";
+// import EngineTabs from "@/components/EngineTabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -56,7 +56,7 @@ export default function LandingPage() {
         <EnginesStrip refEl={enginesRef} />
         <HowItWorks />
         <ModesGrid />
-        <EngineCompare />
+        <QuickStart onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <Showcase />
         <FAQAccordion />
         <PrimaryCTA onAddToChrome={onAddToChrome} />
@@ -226,14 +226,33 @@ function ModesGrid() {
   );
 }
 
-function EngineCompare() {
+function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
-    <section className="section-alt-2">
-      <div className="mx-auto max-w-6xl px-6 py-16 reveal">
-        <div className="mb-6 flex items-center justify-between">
-          <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Compare leading engines</h3>
+    <section className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mb-6 flex items-center justify-between">
+        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Get started quickly</h3>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border bg-white p-6 soft-shadow reveal">
+          <div className="flex items-start gap-3">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary"><Download className="h-5 w-5" /></div>
+            <div>
+              <h4 className="font-bold">Install the extension</h4>
+              <p className="text-sm text-slate-600">One click to add from Chrome Web Store and start reverse searching.</p>
+              <div className="mt-4"><Button onClick={onAddToChrome}>Add to Chrome <ExternalLink className="h-4 w-4" /></Button></div>
+            </div>
+          </div>
         </div>
-        <EngineTabs />
+        <div className="rounded-2xl border bg-white p-6 soft-shadow reveal">
+          <div className="flex items-start gap-3">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary"><Play className="h-5 w-5" /></div>
+            <div>
+              <h4 className="font-bold">Watch the tutorial</h4>
+              <p className="text-sm text-slate-600">See a short walkthrough to master the 2‑click workflow.</p>
+              <div className="mt-4"><Button variant="outline" onClick={onOpenVideo}>Watch tutorial</Button></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -270,20 +289,18 @@ function FAQAccordion() {
         <h2 className="text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
         <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
-      <div className="rounded-2xl border bg-white p-2 soft-shadow">
-        <Accordion type="single" collapsible className="w-full">
-          {mock.faqs.map((f, idx) => (
-            <AccordionItem key={idx} value={`faq-${idx}`}>
-              <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent>
-                <p className="text-slate-600 text-sm leading-relaxed px-2">{f.a}</p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
+      <Accordion type="single" collapsible className="w-full divide-y">
+        {mock.faqs.map((f, idx) => (
+          <AccordionItem key={idx} value={`faq-${idx}`} className="border-b-0">
+            <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              {f.q}
+            </AccordionTrigger>
+            <AccordionContent>
+              <p className="text-slate-600 text-sm leading-relaxed pr-2">{f.a}</p>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </section>
   );
 }
