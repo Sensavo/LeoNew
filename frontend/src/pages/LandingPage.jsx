@@ -129,22 +129,19 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <DeviceFrame>
-            <div className="pointer-events-none select-none">
-              <div className="grid gap-3">
-                <h4 className="text-sm font-semibold text-slate-800">Quick launch engines</h4>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {mock.engines.slice(0,6).map((e) => (
-                    <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
-                      <input type="checkbox" defaultChecked className="accent-[hsl(var(--primary))]" />
-                      <span>{e}</span>
-                    </label>
-                  ))}
-                </div>
-                <Button className="rounded-full mt-2">Run reverse search</Button>
+          <div className="relative overflow-hidden rounded-2xl border bg-white/70 p-8 backdrop-blur-sm soft-shadow">
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full brand-gradient opacity-20 blur-2xl" />
+            <div className="absolute -left-6 -bottom-8 h-28 w-28 rounded-full brand-gradient opacity-30 blur-xl" />
+            <div className="relative z-10 flex items-center gap-4">
+              <div className="grid h-14 w-14 place-items-center rounded-xl text-white ring-1 ring-white/30 shadow-md" style={{ background: "linear-gradient(135deg, #9b5de5, #f15bb5)" }}>
+                <img src={require("@/assets/logoBase64").LOGO_DATA_URL} alt="Logo" className="h-10 w-10 object-contain" />
+              </div>
+              <div>
+                <div className="text-2xl font-extrabold" style={{fontFamily:"Manrope"}}>Image Searcher</div>
+                <div className="text-slate-600">Reverse image search, simplified</div>
               </div>
             </div>
-          </DeviceFrame>
+          </div>
         </div>
       </div>
     </section>
@@ -182,8 +179,8 @@ function HowItWorks() {
             return (
               <div key={s.title} className="relative rounded-2xl border bg-white p-7 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
                 <div className="flex items-start gap-4">
-                  <div className="grid h-14 w-14 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
-                    <Icon className="h-7 w-7" />
+                  <div className="grid h-16 w-16 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
+                    <Icon className="h-8 w-8" />
                   </div>
                   <div>
                     <div className="font-bold text-[16px] md:text-[17px]">{i+1}. {s.title}</div>
