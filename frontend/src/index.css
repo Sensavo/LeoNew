@@ -10,16 +10,16 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Rob
 h1,h2,h3,.font-display{font-family:Manrope,Inter,ui-sans-serif}
 code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 
-/* Dribbble-inspired light SaaS palette */
+/* SaaS base palette */
 @layer base{
   :root{
-    --background: 216 45% 97%; /* #F4F7FB */
-    --foreground: 222 47% 11%; /* slate-900 */
+    --background: 216 45% 97%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 217 89% 65%; /* ~#4F90F1 */
+    --primary: 217 89% 65%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 98%;
     --secondary-foreground: 222 47% 11%;
@@ -34,16 +34,25 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
     --ring: 222 47% 11%;
     --radius: .9rem;
     --hero-accent: linear-gradient(135deg, rgba(79,144,241,0.18), rgba(224,247,255,0.4));
+    /* Brand gradient from logo */
+    --brand-1: #9b5de5;
+    --brand-2: #f15bb5;
+    --brand-grad: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   }
 }
 
 @layer base{ *{@apply border-border} body{@apply bg-background text-foreground} }
 
-::selection{background:rgba(79,144,241,.18)} a{transition:color .2s ease}
+::selection{background:rgba(155,93,229,.18)} a{transition:color .2s ease}
 
 /* utilities */
 .wave-bg{background: radial-gradient(60% 50% at 20% 10%, rgba(79,144,241,.15) 0%, transparent 70%), radial-gradient(55% 45% at 80% 20%, rgba(160,214,255,.22) 0%, transparent 70%), var(--hero-accent)}
 .hairline{box-shadow: inset 0 0 0 1px rgba(148,163,184,.15)}
 .soft-shadow{box-shadow: 0 8px 24px rgba(16,24,40,.06)}
+.brand-gradient{background: var(--brand-grad)}
+.brand-chip{background: linear-gradient(135deg, rgba(155,93,229,.12), rgba(241,91,181,.12)); box-shadow: inset 0 0 0 1px rgba(155,93,229,.35); color: #7c3aed}
+.text-gradient{background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent}
+.halo{position: relative}
+.halo:before{content:""; position:absolute; inset:-8px; z-index:-1; background: radial-gradient(200px 80px at 20% 20%, rgba(155,93,229,.16), transparent), radial-gradient(200px 80px at 80% 80%, rgba(241,91,181,.16), transparent); filter: blur(12px)}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
