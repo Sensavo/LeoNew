@@ -111,7 +111,16 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
-  const radius = 120;
+  const positions = [
+    "top-2 left-1/2 -translate-x-1/2 drift",
+    "top-10 left-2 drift-2",
+    "top-16 right-0 drift-3",
+    "bottom-8 left-0 drift-2",
+    "bottom-2 right-12 drift",
+    "top-1/2 right-0 -translate-y-1/2 drift-3",
+    "top-1/3 left-0 drift",
+    "bottom-1/3 right-0 drift-2",
+  ];
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -132,25 +141,20 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[340px] w-[340px] md:h-[380px] md:w-[380px]">
-            <div className="absolute inset-0 rounded-full bg-white/60 ring-1 ring-slate-200 backdrop-blur-sm" />
-            <div className="absolute inset-0 orbit-rotate">
-              {engines.map((e, i) => {
-                const angle = (360 / engines.length) * i;
-                const slug = (e || "").toLowerCase().replace(/\s+/g, "");
-                const iconUrl = `/brands/${slug}.svg`;
-                return (
-                  <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)` }}>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm">
-                      <img src={iconUrl} alt={`${e} logo`} className="h-5 w-5 object-contain" />
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid h-24 w-24 place-items-center rounded-2xl text-white ring-1 ring-white/20 shadow-md" style={{ background: "linear-gradient(135deg, #9b5de5, #f15bb5)" }}>
-              <img src={LOGO_DATA_URL} alt="Image Searcher logo" className="h-12 w-12 object-contain" />
-            </div>
+          <div className="relative mx-auto h-[360px] w-[360px] md:h-[420px] md:w-[420px]">
+            <img src={LOGO_DATA_URL} alt="Image Searcher logo large" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 md:h-72 md:w-72 object-contain drop-shadow" />
+            {engines.map((e, i) => {
+              const slug = (e || "").toLowerCase().replace(/\s+/g, "");
+              const iconUrl = `/brands/${slug}.svg`;
+              const cls = positions[i % positions.length];
+              return (
+                <div key={e} className={`absolute ${cls}`}>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none">
+                    <img src={iconUrl} alt={`${e} logo`} className="h-5 w-5 object-contain" />
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
