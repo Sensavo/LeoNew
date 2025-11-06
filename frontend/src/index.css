@@ -75,4 +75,8 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .reveal{opacity:0; transform: translateY(8px); will-change: opacity, transform; transition: opacity .55s ease-out, transform .55s ease-out}
 .reveal.in{opacity:1; transform: translateY(0)}
 
+/* orbit animation for hero */
+@keyframes orbit-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.orbit-rotate{animation: orbit-spin 36s linear infinite}
+
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
