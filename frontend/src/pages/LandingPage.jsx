@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { LOGO_DATA_URL } from "@/assets/logoBase64";
+// import { LOGO_DATA_URL } from "@/assets/logoBase64";
 import { Zap, Layers, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Download, MousePointerClick, Search } from "lucide-react";
 
 export default function LandingPage() {
@@ -142,7 +142,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <div className="relative mx-auto h-[360px] w-[360px] md:h-[420px] md:w-[420px]">
-            <img src={LOGO_DATA_URL} alt="Image Searcher logo large" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 md:h-72 md:w-72 object-contain drop-shadow" />
+            <img src="/images/logo-hero.png" alt="Image Searcher logo large" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 md:h-72 md:w-72 object-contain drop-shadow" />
             {engines.map((e, i) => {
               const slug = (e || "").toLowerCase().replace(/\s+/g, "");
               const iconUrl = `/brands/${slug}.svg`;
