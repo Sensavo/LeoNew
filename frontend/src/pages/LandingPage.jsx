@@ -97,10 +97,10 @@ function Header({ onAddToChrome, onOpenVideo }) {
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="ghost" className="hidden sm:inline-flex text-slate-700 hover:bg-slate-100" onClick={onOpenVideo}>
+          <Button variant="ghost" className="hidden sm:inline-flex text-slate-700 hover:bg-accent" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
-          <Button size="lg" onClick={onAddToChrome} className="bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full px-5">
+          <Button size="lg" className="rounded-full px-5" onClick={onAddToChrome}>
             Add to Chrome <ExternalLink className="h-4 w-4" />
           </Button>
         </div>
@@ -125,8 +125,8 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </h1>
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-none">Add to Chrome <ExternalLink className="h-5 w-5" /></Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-slate-300 text-slate-700 hover:bg-slate-100"><Play className="h-5 w-5" /> Watch tutorial</Button>
+            <Button size="lg" className="h-12 px-6 rounded-full shadow-none" onClick={onAddToChrome}>Add to Chrome <ExternalLink className="h-5 w-5" /></Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full"><Play className="h-5 w-5" /> Watch tutorial</Button>
           </div>
         </div>
         <div className="relative reveal">
@@ -136,12 +136,12 @@ function Hero({ onAddToChrome, onOpenVideo }) {
               <div className="grid gap-2 sm:grid-cols-2">
                 {mock.engines.slice(0,6).map((e) => (
                   <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
-                    <input type="checkbox" defaultChecked className="accent-[#7c3aed]" />
+                    <input type="checkbox" defaultChecked className="accent-[hsl(var(--primary))]" />
                     <span>{e}</span>
                   </label>
                 ))}
               </div>
-              <Button className="rounded-full bg-[#4F90F1] hover:bg-[#3d7fe3] text-white mt-2">Run reverse search</Button>
+              <Button className="rounded-full mt-2">Run reverse search</Button>
             </div>
           </DeviceFrame>
         </div>
@@ -181,7 +181,7 @@ function HowItWorks() {
             return (
               <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
                 <div className="flex items-start gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[rgba(155,93,229,.12)] text-[#7c3aed]">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
@@ -215,7 +215,7 @@ function ModesGrid() {
         <div className="grid gap-6 md:grid-cols-4">
           {modes.map(({icon:Icon, title, desc}) => (
             <div key={title} className="rounded-2xl border bg-white p-5 soft-shadow reveal">
-              <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[rgba(155,93,229,.12)] text-[#7c3aed]"><Icon className="h-5 w-5" /></div>
+              <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[rgba(155,93,229,.10)] text-primary"><Icon className="h-5 w-5" /></div>
               <h4 className="font-bold">{title}</h4>
               <p className="text-sm text-slate-600 mt-1">{desc}</p>
             </div>
@@ -249,7 +249,7 @@ function Showcase() {
             <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
             <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
           </div>
-          <a className="text-[#7c3aed] hover:underline text-sm" href="#faq">See FAQ</a>
+          <a className="text-primary hover:underline text-sm" href="#faq">See FAQ</a>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <Card className="md:col-span-2 overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
@@ -274,7 +274,7 @@ function FAQAccordion() {
         <Accordion type="single" collapsible className="w-full">
           {mock.faqs.map((f, idx) => (
             <AccordionItem key={idx} value={`faq-${idx}`}>
-              <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9b5de5] focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+              <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                 {f.q}
               </AccordionTrigger>
               <AccordionContent>
@@ -300,23 +300,23 @@ function PrimaryCTA({ onAddToChrome }) {
               <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
               <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
               <div className="mt-6 flex items-center gap-3">
-                <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-[#7c3aed] text-white hover:bg-[#6b2fd1] rounded-full">Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
-                <Button variant="ghost" className="rounded-full text-[#7c3aed] hover:bg-[rgba(155,93,229,.08)]">Learn more</Button>
+                <Button size="lg" className="h-12 px-7 rounded-full" onClick={onAddToChrome}>Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
+                <Button variant="ghost" className="rounded-full text-primary hover:bg-accent">Learn more</Button>
               </div>
             </div>
             {/* Right: small illustration */}
             <div className="relative overflow-hidden border-t md:border-t-0 md:border-l p-6 bg-gradient-to-br from-[#f8f5ff] to-[#fff0f7]">
-              <div className="absolute -right-10 -bottom-16 h-56 w-56 rounded-full brand-gradient opacity-40 blur-2xl" />
+              <div className="absolute -right-10 -bottom-16 h-56 w-56 rounded-full brand-gradient opacity-30 blur-2xl" />
               <div className="absolute right-6 top-6 h-16 w-16 rounded-xl brand-gradient opacity-70" />
               <div className="relative z-10 mt-6 md:mt-10">
                 <div className="rounded-xl border bg-white/70 p-4 backdrop-blur-sm soft-shadow">
-                  <div className="mb-2 h-2 w-20 rounded-full bg-[rgba(155,93,229,.25)]" />
+                  <div className="mb-2 h-2 w-20 rounded-full bg-[rgba(155,93,229,.20)]" />
                   <div className="grid grid-cols-3 gap-2">
                     <div className="h-16 rounded-lg bg-[rgba(155,93,229,.10)]" />
                     <div className="h-16 rounded-lg bg-[rgba(241,91,181,.10)]" />
                     <div className="h-16 rounded-lg bg-[rgba(155,93,229,.10)]" />
                   </div>
-                  <div className="mt-3 h-2 w-28 rounded-full bg-[rgba(155,93,229,.25)]" />
+                  <div className="mt-3 h-2 w-28 rounded-full bg-[rgba(155,93,229,.20)]" />
                 </div>
               </div>
             </div>
