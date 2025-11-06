@@ -56,4 +56,12 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .halo:before{content:""; position:absolute; inset:-8px; z-index:-1; background: radial-gradient(200px 80px at 20% 20%, rgba(155,93,229,.12), transparent), radial-gradient(200px 80px at 80% 80%, rgba(241,91,181,.12), transparent); filter: blur(10px)}
 .brand-section{background: linear-gradient(135deg, rgba(155,93,229,.06), rgba(241,91,181,.06))}
 
+/* subtle alternating section backgrounds further down the page */
+.section-alt{background: linear-gradient(180deg, rgba(226,232,240,.35) 0%, rgba(79,144,241,.08) 100%)}
+.section-alt-2{background: linear-gradient(135deg, rgba(79,144,241,.06) 0%, rgba(155,93,229,.06) 100%)}
+
+/* simple reveal animation */
+.reveal{opacity:0; transform: translateY(8px); will-change: opacity, transform; transition: opacity .55s ease-out, transform .55s ease-out}
+.reveal.in{opacity:1; transform: translateY(0)}
+
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }

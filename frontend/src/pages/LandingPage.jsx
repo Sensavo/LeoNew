@@ -5,7 +5,6 @@ import DeviceFrame from "@/components/DeviceFrame";
 import EngineTabs from "@/components/EngineTabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
@@ -27,6 +26,25 @@ export default function LandingPage() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) document.documentElement.style.scrollBehavior = "smooth";
     return () => { document.documentElement.style.scrollBehavior = "auto"; };
+  }, []);
+
+  // Simple intersection observer to reveal elements on scroll
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -78,7 +96,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="hidden sm:inline-flex border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]" onClick={onOpenVideo}>
+          <Button variant="ghost" className="hidden sm:inline-flex text-slate-700 hover:bg-slate-100" onClick={onOpenVideo}>
             <Play className="h-4 w-4" /> Tutorial
           </Button>
           <Button size="lg" onClick={onAddToChrome} className="bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full px-5">
@@ -107,10 +125,10 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-none">Add to Chrome <ExternalLink className="h-5 w-5" /></Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]"><Play className="h-5 w-5" /> Watch tutorial</Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-slate-300 text-slate-700 hover:bg-slate-100"><Play className="h-5 w-5" /> Watch tutorial</Button>
           </div>
         </div>
-        <div className="relative">
+        <div className="relative reveal">
           <DeviceFrame>
             <div className="grid gap-3">
               <h4 className="text-sm font-semibold text-slate-800">Quick launch engines</h4>
@@ -151,7 +169,7 @@ function HowItWorks() {
   ];
   return (
     <section id="how" className="brand-section">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-6xl px-6 py-16 reveal">
         <div className="mb-6">
           <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>How it works</h3>
           <p className="text-slate-700">Three simple steps to run a reverse image search anywhere on the web.</p>
@@ -160,7 +178,7 @@ function HowItWorks() {
           {steps.map((s, i) => {
             const Icon = s.icon;
             return (
-              <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow transition-transform hover:-translate-y-0.5">
+              <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
                 <div className="flex items-start gap-3">
                   <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#EBF5FF] text-[#4F90F1]">
                     <Icon className="h-5 w-5" />
@@ -187,19 +205,21 @@ function ModesGrid() {
     { icon: FolderOpen, title: "Browse", desc: "Pick from device library." },
   ];
   return (
-    <section id="modes" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6">
-        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Flexible search modes</h3>
-        <p className="text-slate-600">Choose how you start a reverse image search.</p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-4">
-        {modes.map(({icon:Icon, title, desc}) => (
-          <div key={title} className="rounded-2xl border bg-white p-5 soft-shadow">
-            <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
-            <h4 className="font-bold">{title}</h4>
-            <p className="text-sm text-slate-600 mt-1">{desc}</p>
-          </div>
-        ))}
+    <section id="modes" className="section-alt">
+      <div className="mx-auto max-w-6xl px-6 py-16 reveal">
+        <div className="mb-6">
+          <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Flexible search modes</h3>
+          <p className="text-slate-600">Choose how you start a reverse image search.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-4">
+          {modes.map(({icon:Icon, title, desc}) => (
+            <div key={title} className="rounded-2xl border bg-white p-5 soft-shadow reveal">
+              <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
+              <h4 className="font-bold">{title}</h4>
+              <p className="text-sm text-slate-600 mt-1">{desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -207,11 +227,13 @@ function ModesGrid() {
 
 function EngineCompare() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Compare leading engines</h3>
+    <section className="section-alt-2">
+      <div className="mx-auto max-w-6xl px-6 py-16 reveal">
+        <div className="mb-6 flex items-center justify-between">
+          <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Compare leading engines</h3>
+        </div>
+        <EngineTabs />
       </div>
-      <EngineTabs />
     </section>
   );
 }
@@ -219,19 +241,21 @@ function EngineCompare() {
 function Showcase() {
   const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
   return (
-    <section id="showcase" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex items-end justify-between">
-        <div>
-          <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
-          <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
+    <section id="showcase" className="section-alt">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-6 flex items-end justify-between reveal">
+          <div>
+            <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
+            <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
+          </div>
+          <a className="text-[#4F90F1] hover:underline text-sm" href="#faq">See FAQ</a>
         </div>
-        <a className="text-[#4F90F1] hover:underline text-sm" href="#faq">See FAQ</a>
-      </div>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2 overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
-        <div className="grid gap-6">
-          <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
-          <Card className="overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Card className="md:col-span-2 overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
+          <div className="grid gap-6">
+            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+          </div>
         </div>
       </div>
     </section>
@@ -240,24 +264,20 @@ function Showcase() {
 
 function FAQSimple() {
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-6 py-20">
+    <section id="faq" className="mx-auto max-w-3xl px-6 py-20 reveal">
       <div className="mb-6 text-center">
         <h2 className="text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
         <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
-      <div className="rounded-2xl border bg-white p-4 soft-shadow">
-        <Accordion type="single" collapsible className="w-full">
+      <div className="rounded-2xl border bg-white p-6 soft-shadow">
+        <div className="space-y-6">
           {mock.faqs.map((f, idx) => (
-            <AccordionItem key={idx} value={`faq-${idx}`}>
-              <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent>
-                <p className="text-slate-600 text-sm leading-relaxed">{f.a}</p>
-              </AccordionContent>
-            </AccordionItem>
+            <div key={idx} className="text-left">
+              <h4 className="text-[16px] font-semibold text-slate-800">{f.q}</h4>
+              <p className="text-slate-600 text-sm leading-relaxed mt-1">{f.a}</p>
+            </div>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );
@@ -267,7 +287,7 @@ function PrimaryCTA({ onAddToChrome }) {
   return (
     <section id="privacy" className="py-16">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow">
+        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow reveal">
           <div className="absolute inset-0 -z-10 brand-gradient opacity-12" />
           <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
             <div>
