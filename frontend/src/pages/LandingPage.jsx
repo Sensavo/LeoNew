@@ -132,16 +132,16 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           <DeviceFrame>
             <div className="pointer-events-none select-none">
               <div className="grid gap-3">
-                <div className="h-3 w-24 rounded-full bg-slate-200" />
+                <h4 className="text-sm font-semibold text-slate-800">Quick launch engines</h4>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {[1,2,3,4,5,6].map((i) => (
-                    <div key={i} className="flex items-center gap-2 rounded-lg border px-3 py-3 text-sm bg-white">
-                      <span className="h-3 w-3 rounded-full bg-[hsl(var(--primary))] opacity-70" />
-                      <span className="h-3 w-24 rounded bg-slate-200" />
-                    </div>
+                  {mock.engines.slice(0,6).map((e) => (
+                    <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+                      <input type="checkbox" defaultChecked className="accent-[hsl(var(--primary))]" />
+                      <span>{e}</span>
+                    </label>
                   ))}
                 </div>
-                <div className="mt-2 h-9 w-48 rounded-full bg-slate-200" />
+                <Button className="rounded-full mt-2">Run reverse search</Button>
               </div>
             </div>
           </DeviceFrame>
@@ -182,8 +182,8 @@ function HowItWorks() {
             return (
               <div key={s.title} className="relative rounded-2xl border bg-white p-7 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
                 <div className="flex items-start gap-4">
-                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
-                    <Icon className="h-6 w-6" />
+                  <div className="grid h-14 w-14 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
+                    <Icon className="h-7 w-7" />
                   </div>
                   <div>
                     <div className="font-bold text-[16px] md:text-[17px]">{i+1}. {s.title}</div>
@@ -285,10 +285,9 @@ function QuickStart({ onAddToChrome, onOpenVideo }) {
 
 function FAQAccordion() {
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-6 py-20 reveal">
+    <section id="faq" className="mx-auto max-w-6xl px-6 py-20 reveal">
       <div className="mb-6">
         <h2 className="text-[32px] md:text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
-        <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
       <Accordion type="single" collapsible className="w-full divide-y">
         {mock.faqs.map((f, idx) => (
@@ -308,7 +307,7 @@ function FAQAccordion() {
 
 function FooterClean() {
   return (
-    <footer className="border-t bg-white/80 backdrop-blur">
+    <footer className="bg-white/80 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <BrandLogo withText={true} />
@@ -327,7 +326,9 @@ function FooterClean() {
           <a className="text-slate-600 hover:text-slate-900" href="#faq">Terms</a>
         </div>
       </div>
-      <div className="border-t py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
+      <div className="py-4">
+        <div className="mx-auto max-w-6xl px-6 text-left text-xs text-slate-500">© 2025 Image Searcher. All rights reserved.</div>
+      </div>
     </footer>
   );
 }
