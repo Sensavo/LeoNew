@@ -56,10 +56,9 @@ export default function LandingPage() {
         <EnginesStrip refEl={enginesRef} />
         <HowItWorks />
         <ModesGrid />
-        <QuickStart onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <Showcase />
+        <QuickStart onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <FAQAccordion />
-        <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -131,17 +130,19 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <DeviceFrame>
-            <div className="grid gap-3">
-              <h4 className="text-sm font-semibold text-slate-800">Quick launch engines</h4>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {mock.engines.slice(0,6).map((e) => (
-                  <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
-                    <input type="checkbox" defaultChecked className="accent-[hsl(var(--primary))]" />
-                    <span>{e}</span>
-                  </label>
-                ))}
+            <div className="pointer-events-none select-none">
+              <div className="grid gap-3">
+                <div className="h-3 w-24 rounded-full bg-slate-200" />
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {[1,2,3,4,5,6].map((i) => (
+                    <div key={i} className="flex items-center gap-2 rounded-lg border px-3 py-3 text-sm bg-white">
+                      <span className="h-3 w-3 rounded-full bg-[hsl(var(--primary))] opacity-70" />
+                      <span className="h-3 w-24 rounded bg-slate-200" />
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-2 h-9 w-48 rounded-full bg-slate-200" />
               </div>
-              <Button className="rounded-full mt-2">Run reverse search</Button>
             </div>
           </DeviceFrame>
         </div>
@@ -169,24 +170,24 @@ function HowItWorks() {
     { title: "Review results", desc: "Open tabs and verify sources", icon: Search },
   ];
   return (
-    <section id="how" className="brand-section">
-      <div className="mx-auto max-w-6xl px-6 py-16 reveal">
+    <section id="how" className="">
+      <div className="mx-auto max-w-6xl px-6 py-20 reveal">
         <div className="mb-6">
-          <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>How it works</h3>
-          <p className="text-slate-700">Three simple steps to run a reverse image search anywhere on the web.</p>
+          <h3 className="text-[32px] md:text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>How it works</h3>
+          <p className="text-slate-700 text-[16px] md:text-[17px]">Three simple steps to run a reverse image search anywhere on the web.</p>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-3">
           {steps.map((s, i) => {
             const Icon = s.icon;
             return (
-              <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
-                <div className="flex items-start gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
-                    <Icon className="h-5 w-5" />
+              <div key={s.title} className="relative rounded-2xl border bg-white p-7 soft-shadow transition-transform hover:-translate-y-0.5 reveal">
+                <div className="flex items-start gap-4">
+                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-[rgba(155,93,229,.10)] text-primary">
+                    <Icon className="h-6 w-6" />
                   </div>
                   <div>
-                    <div className="font-bold">{i+1}. {s.title}</div>
-                    <div className="text-sm text-slate-600">{s.desc}</div>
+                    <div className="font-bold text-[16px] md:text-[17px]">{i+1}. {s.title}</div>
+                    <div className="text-sm text-slate-600 mt-0.5">{s.desc}</div>
                   </div>
                 </div>
               </div>
@@ -226,6 +227,30 @@ function ModesGrid() {
   );
 }
 
+function Showcase() {
+  const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
+  return (
+    <section id="showcase" className="section-alt">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-6 flex items-end justify-between reveal">
+          <div>
+            <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
+            <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
+          </div>
+          <a className="text-primary hover:underline text-sm" href="#faq">See FAQ</a>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Card className="md:col-span-2 overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
+          <div className="grid gap-6">
+            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
@@ -258,41 +283,17 @@ function QuickStart({ onAddToChrome, onOpenVideo }) {
   );
 }
 
-function Showcase() {
-  const shots = ["/images/shot1.jpg","/images/shot2.jpg","/images/shot3.jpg"];
-  return (
-    <section id="showcase" className="section-alt">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="mb-6 flex items-end justify-between reveal">
-          <div>
-            <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
-            <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
-          </div>
-          <a className="text-primary hover:underline text-sm" href="#faq">See FAQ</a>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <Card className="md:col-span-2 overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
-          <div className="grid gap-6">
-            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
-            <Card className="overflow-hidden soft-shadow reveal"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function FAQAccordion() {
   return (
     <section id="faq" className="mx-auto max-w-3xl px-6 py-20 reveal">
-      <div className="mb-6 text-center">
-        <h2 className="text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
+      <div className="mb-6">
+        <h2 className="text-[32px] md:text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
         <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
       <Accordion type="single" collapsible className="w-full divide-y">
         {mock.faqs.map((f, idx) => (
           <AccordionItem key={idx} value={`faq-${idx}`} className="border-b-0">
-            <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-md py-3 px-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               {f.q}
             </AccordionTrigger>
             <AccordionContent>
@@ -301,24 +302,6 @@ function FAQAccordion() {
           </AccordionItem>
         ))}
       </Accordion>
-    </section>
-  );
-}
-
-function PrimaryCTA({ onAddToChrome }) {
-  return (
-    <section id="privacy" className="py-16">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow reveal">
-          <div className="h-1.5 w-16 rounded-full brand-gradient mb-3" />
-          <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-          <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-          <div className="mt-6 flex items-center gap-3">
-            <Button size="lg" className="h-12 px-7 rounded-full" onClick={onAddToChrome}>Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
-            <Button variant="ghost" className="rounded-full text-primary hover:bg-accent">Learn more</Button>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -340,8 +323,8 @@ function FooterClean() {
         </div>
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Legal</span>
-          <a className="text-slate-600 hover:text-slate-900" href="#privacy">Privacy</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#">Terms</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#faq">Privacy</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#faq">Terms</a>
         </div>
       </div>
       <div className="border-t py-4 text-center text-xs text-slate-500">© {new Date().getFullYear()} Image Searcher. All rights reserved.</div>
