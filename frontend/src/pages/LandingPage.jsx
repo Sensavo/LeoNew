@@ -292,34 +292,13 @@ function PrimaryCTA({ onAddToChrome }) {
   return (
     <section id="privacy" className="py-16">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-2xl border bg-white p-0 soft-shadow reveal">
-          <div className="grid items-stretch gap-0 md:grid-cols-[1.4fr_1fr]">
-            {/* Left: copy */}
-            <div className="p-10">
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs brand-chip">Fast install</div>
-              <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
-              <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
-              <div className="mt-6 flex items-center gap-3">
-                <Button size="lg" className="h-12 px-7 rounded-full" onClick={onAddToChrome}>Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
-                <Button variant="ghost" className="rounded-full text-primary hover:bg-accent">Learn more</Button>
-              </div>
-            </div>
-            {/* Right: small illustration */}
-            <div className="relative overflow-hidden border-t md:border-t-0 md:border-l p-6 bg-gradient-to-br from-[#f8f5ff] to-[#fff0f7]">
-              <div className="absolute -right-10 -bottom-16 h-56 w-56 rounded-full brand-gradient opacity-30 blur-2xl" />
-              <div className="absolute right-6 top-6 h-16 w-16 rounded-xl brand-gradient opacity-70" />
-              <div className="relative z-10 mt-6 md:mt-10">
-                <div className="rounded-xl border bg-white/70 p-4 backdrop-blur-sm soft-shadow">
-                  <div className="mb-2 h-2 w-20 rounded-full bg-[rgba(155,93,229,.20)]" />
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="h-16 rounded-lg bg-[rgba(155,93,229,.10)]" />
-                    <div className="h-16 rounded-lg bg-[rgba(241,91,181,.10)]" />
-                    <div className="h-16 rounded-lg bg-[rgba(155,93,229,.10)]" />
-                  </div>
-                  <div className="mt-3 h-2 w-28 rounded-full bg-[rgba(155,93,229,.20)]" />
-                </div>
-              </div>
-            </div>
+        <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow reveal">
+          <div className="h-1.5 w-16 rounded-full brand-gradient mb-3" />
+          <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
+          <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
+          <div className="mt-6 flex items-center gap-3">
+            <Button size="lg" className="h-12 px-7 rounded-full" onClick={onAddToChrome}>Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
+            <Button variant="ghost" className="rounded-full text-primary hover:bg-accent">Learn more</Button>
           </div>
         </div>
       </div>
