@@ -3,7 +3,6 @@ import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
 import DeviceFrame from "@/components/DeviceFrame";
 import EngineTabs from "@/components/EngineTabs";
-import StickyInstallBar from "@/components/StickyInstallBar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -11,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-import { Zap, Layers, ShieldCheck, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen } from "lucide-react";
+import { Zap, Layers, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Check } from "lucide-react";
 
 export default function LandingPage() {
   const [open, setOpen] = useState(false);
@@ -36,15 +35,13 @@ export default function LandingPage() {
       <main>
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
+        <HowItWorks />
         <ModesGrid />
         <EngineCompare />
         <Showcase />
-        <PrivacyPanel />
-        <FAQPro />
+        <FAQModern />
         <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
-
-      <StickyInstallBar onInstall={onAddToChrome} />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-4xl overflow-hidden p-0">
@@ -77,7 +74,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
         <nav className="hidden md:flex items-center gap-8 text-[15px] text-slate-700">
           <a href="#modes" className="hover:text-slate-900 font-medium">Modes</a>
           <a href="#engines" className="hover:text-slate-900 font-medium">Engines</a>
-          <a href="#workflow" className="hover:text-slate-900 font-medium">Workflow</a>
+          <a href="#how" className="hover:text-slate-900 font-medium">How it works</a>
           <a href="#faq" className="hover:text-slate-900 font-medium">FAQ</a>
         </nav>
         <div className="flex items-center gap-3">
@@ -146,6 +143,31 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   );
 });
 
+function HowItWorks() {
+  const steps = [
+    { title: "Install", desc: "Add from Chrome Web Store", icon: ChevronRight },
+    { title: "Select engines", desc: "Right‑click image and choose providers", icon: ChevronRight },
+    { title: "Review results", desc: "Open tabs, verify sources, save time", icon: ChevronRight },
+  ];
+  return (
+    <section id="how" className="mx-auto max-w-6xl px-6 py-14">
+      <div className="rounded-2xl border bg-white p-6 soft-shadow">
+        <div className="grid gap-6 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <div key={s.title} className="flex items-start gap-3">
+              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1] font-bold">{i+1}</div>
+              <div>
+                <div className="font-bold">{s.title}</div>
+                <div className="text-sm text-slate-600">{s.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ModesGrid() {
   const modes = [
     { icon: Link, title: "URL", desc: "Paste or select image URLs." },
@@ -205,21 +227,7 @@ function Showcase() {
   );
 }
 
-function PrivacyPanel() {
-  return (
-    <section className="py-10">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="rounded-2xl border bg-white p-5 soft-shadow flex flex-col md:flex-row items-start md:items-center gap-4">
-          <div className="grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><ShieldCheck className="h-5 w-5" /></div>
-          <p className="text-sm text-slate-600 flex-1">Only the selected image is sent to the chosen service for search. <a className="text-[#4F90F1] hover:underline" href="#privacy">Review our privacy policy</a>.</p>
-          <Button variant="outline" className="rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]">Privacy policy</Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQPro() {
+function FAQModern() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-8">
@@ -227,26 +235,24 @@ function FAQPro() {
         <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border bg-white p-4 soft-shadow">
-          <Accordion type="single" collapsible className="w-full">
-            {mock.faqs.slice(0, Math.ceil(mock.faqs.length/2)).map((f, idx) => (
-              <AccordionItem key={idx} value={`left-${idx}`}>
-                <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent><p className="text-slate-600 text-sm">{f.a}</p></AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-        <div className="rounded-2xl border bg-white p-4 soft-shadow">
-          <Accordion type="single" collapsible className="w-full">
-            {mock.faqs.slice(Math.ceil(mock.faqs.length/2)).map((f, idx) => (
-              <AccordionItem key={idx} value={`right-${idx}`}>
-                <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent><p className="text-slate-600 text-sm">{f.a}</p></AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        {[0,1].map(col => (
+          <div key={col} className="rounded-2xl border bg-white p-4 soft-shadow">
+            <Accordion type="single" collapsible className="w-full">
+              {mock.faqs
+                .filter((_,idx)=> idx % 2 === col)
+                .map((f, idx) => (
+                <AccordionItem key={`${col}-${idx}`} value={`faq-${col}-${idx}`}>
+                  <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-lg px-2">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <p className="text-slate-600 text-sm leading-relaxed">{f.a}</p>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -285,7 +291,8 @@ function FooterClean() {
           <span className="text-slate-900 font-semibold">Product</span>
           <a className="text-slate-600 hover:text-slate-900" href="#modes">Modes</a>
           <a className="text-slate-600 hover:text-slate-900" href="#engines">Engines</a>
-          <a className="text-slate-600 hover:text-slate-900" href="#workflow">Workflow</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#how">How it works</a>
+          <a className="text-slate-600 hover:text-slate-900" href="#faq">FAQ</a>
         </div>
         <div className="grid gap-2 text-sm">
           <span className="text-slate-900 font-semibold">Legal</span>
