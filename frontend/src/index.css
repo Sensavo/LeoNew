@@ -50,9 +50,10 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .hairline{box-shadow: inset 0 0 0 1px rgba(148,163,184,.15)}
 .soft-shadow{box-shadow: 0 8px 24px rgba(16,24,40,.06)}
 .brand-gradient{background: var(--brand-grad)}
-.brand-chip{background: linear-gradient(135deg, rgba(155,93,229,.12), rgba(241,91,181,.12)); box-shadow: inset 0 0 0 1px rgba(155,93,229,.35); color: #7c3aed}
+.brand-chip{background: linear-gradient(135deg, rgba(155,93,229,.12), rgba(241,91,181,.12)); box-shadow: inset 0 0 0 1px rgba(155,93,229,.25); color: #7c3aed}
 .text-gradient{background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent}
 .halo{position: relative}
-.halo:before{content:""; position:absolute; inset:-8px; z-index:-1; background: radial-gradient(200px 80px at 20% 20%, rgba(155,93,229,.16), transparent), radial-gradient(200px 80px at 80% 80%, rgba(241,91,181,.16), transparent); filter: blur(12px)}
+.halo:before{content:""; position:absolute; inset:-8px; z-index:-1; background: radial-gradient(200px 80px at 20% 20%, rgba(155,93,229,.12), transparent), radial-gradient(200px 80px at 80% 80%, rgba(241,91,181,.12), transparent); filter: blur(10px)}
+.brand-section{background: linear-gradient(135deg, rgba(155,93,229,.06), rgba(241,91,181,.06))}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }

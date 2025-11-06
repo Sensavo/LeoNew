@@ -35,11 +35,11 @@ export default function LandingPage() {
       <main>
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
-        <HowItWorksColor />
+        <HowItWorks />
         <ModesGrid />
         <EngineCompare />
         <Showcase />
-        <FAQModernColor />
+        <FAQSimple />
         <PrimaryCTA onAddToChrome={onAddToChrome} />
       </main>
 
@@ -97,21 +97,17 @@ function Hero({ onAddToChrome, onOpenVideo }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-16 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-5">
-            <Badge className="brand-gradient text-white">New</Badge>
-            <span className="inline-flex items-center gap-1.5 rounded-full brand-chip px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5" /> 2‑click workflow</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full brand-chip px-3 py-1 text-xs"><Layers className="h-3.5 w-3.5" /> 30+ engines</span>
+            <Badge className="bg-slate-900 text-white">New</Badge>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]"><Zap className="h-3.5 w-3.5 opacity-80" /> 2‑click workflow</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF5FF] text-[#4F90F1] px-3 py-1 text-xs ring-1 ring-[#b9d6ff]"><Layers className="h-3.5 w-3.5 opacity-80" /> 30+ engines</span>
           </div>
           <h1 className="font-extrabold tracking-tight text-[44px] md:text-[56px] leading-[1.05] text-slate-900" style={{fontFamily:"Manrope, ui-sans-serif"}}>
-            Discover, verify, and explore with <span className="text-gradient">Image Searcher</span>
+            Discover, verify, and explore with Image Searcher
           </h1>
           <p className="mt-5 max-w-xl text-slate-600 text-lg">{mock.hero}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 text-white rounded-full shadow-[0_12px_30px_rgba(155,93,229,.25)]" style={{background:"var(--brand-grad)"}}>
-              Add to Chrome <ExternalLink className="h-5 w-5" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#b87aef] text-[#8b5cf6] hover:bg-[#f6ecff]">
-              <Play className="h-5 w-5" /> Watch tutorial
-            </Button>
+            <Button size="lg" onClick={onAddToChrome} className="h-12 px-6 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full shadow-none">Add to Chrome <ExternalLink className="h-5 w-5" /></Button>
+            <Button size="lg" variant="outline" onClick={onOpenVideo} className="h-12 px-6 rounded-full border-[#4F90F1] text-[#4F90F1] hover:bg-[#EBF5FF]"><Play className="h-5 w-5" /> Watch tutorial</Button>
           </div>
         </div>
         <div className="relative">
@@ -121,12 +117,12 @@ function Hero({ onAddToChrome, onOpenVideo }) {
               <div className="grid gap-2 sm:grid-cols-2">
                 {mock.engines.slice(0,6).map((e) => (
                   <label key={e} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
-                    <input type="checkbox" defaultChecked className="accent-[#9b5de5]" />
+                    <input type="checkbox" defaultChecked className="accent-[#4F90F1]" />
                     <span>{e}</span>
                   </label>
                 ))}
               </div>
-              <Button className="rounded-full text-white mt-2" style={{background:"var(--brand-grad)"}}>Run reverse search</Button>
+              <Button className="rounded-full bg-[#4F90F1] hover:bg-[#3d7fe3] text-white mt-2">Run reverse search</Button>
             </div>
           </DeviceFrame>
         </div>
@@ -143,41 +139,41 @@ const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
           <BrandBadge key={e} name={e} />
         ))}
       </div>
-      <div className="h-0.5 brand-gradient" />
     </section>
   );
 });
 
-function HowItWorksColor() {
+function HowItWorks() {
   const steps = [
     { title: "Install", desc: "Add from Chrome Web Store", icon: Download },
     { title: "Right‑click & pick", desc: "Choose one or more engines", icon: MousePointerClick },
     { title: "Review results", desc: "Open tabs and verify sources", icon: Search },
   ];
   return (
-    <section id="how" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6">
-        <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>How it works</h3>
-        <p className="text-slate-600">Three simple steps to run a reverse image search anywhere on the web.</p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow halo transition-transform hover:-translate-y-0.5">
-              <div className="absolute inset-x-0 top-0 h-1.5 brand-gradient" />
-              <div className="flex items-start gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-xl text-white" style={{background:"var(--brand-grad)"}}>
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="font-bold">{i+1}. {s.title}</div>
-                  <div className="text-sm text-slate-600">{s.desc}</div>
+    <section id="how" className="brand-section">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-6">
+          <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>How it works</h3>
+          <p className="text-slate-700">Three simple steps to run a reverse image search anywhere on the web.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {steps.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <div key={s.title} className="relative rounded-2xl border bg-white p-6 soft-shadow transition-transform hover:-translate-y-0.5">
+                <div className="flex items-start gap-3">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#EBF5FF] text-[#4F90F1]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="font-bold">{i+1}. {s.title}</div>
+                    <div className="text-sm text-slate-600">{s.desc}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -199,7 +195,7 @@ function ModesGrid() {
       <div className="grid gap-6 md:grid-cols-4">
         {modes.map(({icon:Icon, title, desc}) => (
           <div key={title} className="rounded-2xl border bg-white p-5 soft-shadow">
-            <div className="mb-3 grid h-10 w-10 place-items-center rounded-full text-white" style={{background:"var(--brand-grad)"}}><Icon className="h-5 w-5" /></div>
+            <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#EBF5FF] text-[#4F90F1]"><Icon className="h-5 w-5" /></div>
             <h4 className="font-bold">{title}</h4>
             <p className="text-sm text-slate-600 mt-1">{desc}</p>
           </div>
@@ -229,7 +225,7 @@ function Showcase() {
           <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
           <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
         </div>
-        <a className="text-[#9b5de5] hover:underline text-sm" href="#faq">See FAQ</a>
+        <a className="text-[#4F90F1] hover:underline text-sm" href="#faq">See FAQ</a>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <Card className="md:col-span-2 overflow-hidden soft-shadow"><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
@@ -242,33 +238,26 @@ function Showcase() {
   );
 }
 
-function FAQModernColor() {
+function FAQSimple() {
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-8">
-        <h2 className="text-[40px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
+    <section id="faq" className="mx-auto max-w-3xl px-6 py-20">
+      <div className="mb-6 text-center">
+        <h2 className="text-[36px] font-extrabold tracking-tight" style={{fontFamily:"Manrope"}}>Frequently asked</h2>
         <p className="text-slate-600">Answers to common questions about Image Searcher.</p>
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        {[0,1].map(col => (
-          <div key={col} className="rounded-2xl border bg-white p-4 soft-shadow">
-            <Accordion type="single" collapsible className="w-full">
-              {mock.faqs
-                .filter((_,idx)=> idx % 2 === col)
-                .map((f, idx) => (
-                <AccordionItem key={`${col}-${idx}`} value={`faq-${col}-${idx}`}>
-                  <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline rounded-lg px-2">
-                    <span className="mr-2 inline-block h-2 w-2 rounded-full" style={{background:"var(--brand-1)"}} />
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-slate-600 text-sm leading-relaxed">{f.a}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-        ))}
+      <div className="rounded-2xl border bg-white p-4 soft-shadow">
+        <Accordion type="single" collapsible className="w-full">
+          {mock.faqs.map((f, idx) => (
+            <AccordionItem key={idx} value={`faq-${idx}`}>
+              <AccordionTrigger className="text-left text-[16px] font-semibold hover:no-underline">
+                {f.q}
+              </AccordionTrigger>
+              <AccordionContent>
+                <p className="text-slate-600 text-sm leading-relaxed">{f.a}</p>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
@@ -279,14 +268,14 @@ function PrimaryCTA({ onAddToChrome }) {
     <section id="privacy" className="py-16">
       <div className="mx-auto max-w-6xl px-6">
         <div className="relative overflow-hidden rounded-2xl border bg-white p-10 soft-shadow">
-          <div className="absolute inset-0 -z-10 brand-gradient opacity-20" />
+          <div className="absolute inset-0 -z-10 brand-gradient opacity-12" />
           <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
             <div>
               <h3 className="text-3xl font-extrabold" style={{fontFamily:"Manrope"}}>Install Image Searcher</h3>
               <p className="mt-3 max-w-2xl text-slate-600">Reverse image search across 30+ engines. Verify sources, trace origins and find better matches.</p>
             </div>
             <div className="flex items-center gap-3 md:justify-end">
-              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 text-white rounded-full" style={{background:"var(--brand-grad)"}}>Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
+              <Button size="lg" onClick={onAddToChrome} className="h-12 px-7 bg-[#4F90F1] text-white hover:bg-[#3d7fe3] rounded-full">Add to Chrome <ChevronRight className="h-5 w-5" /></Button>
             </div>
           </div>
         </div>
