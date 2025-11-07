@@ -15,20 +15,21 @@ import { Zap, Layers, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon
 
 function getIconPath(name) {
   const slug = (name || "").toLowerCase().replace(/\s+/g, "");
-  // Special cases for provided assets
   if (slug === "reddit") return "/brands/reddit.webp";
   if (slug === "tineye") return "/brands/tineye.png";
   return `/brands/${slug}.svg`;
 }
 
-function OrbitLogo({ name }) {
+function OrbitLogo({ name, size = 18 }) {
   const iconUrl = getIconPath(name);
   const [failed, setFailed] = useState(false);
   const letter = (name || "?").charAt(0).toUpperCase();
+  const box = size + 14; // padding + ring
   return (
-    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none">
+    <span className={`inline-flex items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none`}
+          style={{width: box, height: box}}>
       {!failed ? (
-        <img src={iconUrl} alt={`${name} logo`} className="h-6 w-6 object-contain" onError={() => setFailed(true)} />
+        <img src={iconUrl} alt={`${name} logo`} style={{width: size, height: size}} className="object-contain" onError={() => setFailed(true)} />
       ) : (
         <span className="text-[11px] font-semibold text-slate-700 select-none">{letter}</span>
       )}
@@ -134,7 +135,10 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
-  const radius = 120;
+  const outer = engines.slice(0, 4);
+  const inner = engines.slice(4);
+  const rOuter = 130;
+  const rInner = 85;
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -156,17 +160,34 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <div className="relative mx-auto h-[360px] w-[360px] md:h-[420px] md:w-[420px]">
-            <div className="absolute inset-0 orbit-rotate">
-              {engines.map((e, i) => {
-                const angle = (360 / engines.length) * i;
-                return (
-                  <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)` }}>
-                    <OrbitLogo name={e} />
-                  </div>
-                );
-              })}
+            {/* Outer elliptical ring, clockwise */}
+            <div className="absolute inset-0 orbit-ellipse-lg">
+              <div className="absolute inset-0 orbit-rotate">
+                {outer.map((e, i) => {
+                  const angle = (360 / outer.length) * i;
+                  return (
+                    <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rOuter}px) rotate(-${angle}deg)` }}>
+                      <OrbitLogo name={e} size={22} />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-40 w-40 md:h-48 md:w-48 object-contain" />
+            {/* Inner elliptical ring, counter-clockwise */}
+            <div className="absolute inset-0 orbit-ellipse-sm">
+              <div className="absolute inset-0 orbit-rotate-rev">
+                {inner.map((e, i) => {
+                  const angle = (360 / inner.length) * i;
+                  return (
+                    <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rInner}px) rotate(-${angle}deg)` }}>
+                      <OrbitLogo name={e} size={22} />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {/* Center logo smaller */}
+            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-28 w-28 md:h-36 md:w-36 object-contain" />
           </div>
         </div>
       </div>
