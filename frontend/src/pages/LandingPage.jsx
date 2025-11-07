@@ -20,18 +20,18 @@ function getIconPath(name) {
   return `/brands/${slug}.svg`;
 }
 
-function OrbitLogo({ name, size = 18 }) {
+function OrbitLogo({ name, size = 34 }) {
   const iconUrl = getIconPath(name);
   const [failed, setFailed] = useState(false);
   const letter = (name || "?").charAt(0).toUpperCase();
-  const box = size + 14; // padding + ring
+  const box = size + 18; // padding + ring
   return (
     <span className={`inline-flex items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none`}
           style={{width: box, height: box}}>
       {!failed ? (
         <img src={iconUrl} alt={`${name} logo`} style={{width: size, height: size}} className="object-contain" onError={() => setFailed(true)} />
       ) : (
-        <span className="text-[11px] font-semibold text-slate-700 select-none">{letter}</span>
+        <span className="text-[12px] font-semibold text-slate-700 select-none">{letter}</span>
       )}
     </span>
   );
@@ -137,8 +137,8 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
   const outer = engines.slice(0, 4);
   const inner = engines.slice(4);
-  const rOuter = 130;
-  const rInner = 85;
+  const rOuter = 180;
+  const rInner = 130;
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -159,7 +159,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[360px] w-[360px] md:h-[420px] md:w-[420px]">
+          <div className="relative mx-auto h-[440px] w-[440px] md:h-[520px] md:w-[520px]">
             {/* Outer elliptical ring, clockwise */}
             <div className="absolute inset-0 orbit-ellipse-lg">
               <div className="absolute inset-0 orbit-rotate">
@@ -167,7 +167,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
                   const angle = (360 / outer.length) * i;
                   return (
                     <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rOuter}px) rotate(-${angle}deg)` }}>
-                      <OrbitLogo name={e} size={22} />
+                      <OrbitLogo name={e} size={36} />
                     </div>
                   );
                 })}
@@ -180,14 +180,14 @@ function Hero({ onAddToChrome, onOpenVideo }) {
                   const angle = (360 / inner.length) * i;
                   return (
                     <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rInner}px) rotate(-${angle}deg)` }}>
-                      <OrbitLogo name={e} size={22} />
+                      <OrbitLogo name={e} size={32} />
                     </div>
                   );
                 })}
               </div>
             </div>
             {/* Center logo smaller */}
-            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-28 w-28 md:h-36 md:w-36 object-contain" />
+            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-24 w-24 md:h-28 md:w-28 object-contain" />
           </div>
         </div>
       </div>
