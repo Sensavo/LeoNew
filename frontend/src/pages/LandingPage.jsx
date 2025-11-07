@@ -20,13 +20,13 @@ function getIconPath(name) {
   return `/brands/${slug}.svg`;
 }
 
-function OrbitLogo({ name, size = 34 }) {
+function OrbitLogo({ name, size = 48, className = "" }) {
   const iconUrl = getIconPath(name);
   const [failed, setFailed] = useState(false);
   const letter = (name || "?").charAt(0).toUpperCase();
-  const box = size + 18; // padding + ring
+  const box = size + 22; // padding + ring
   return (
-    <span className={`inline-flex items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none`}
+    <span className={`inline-flex items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none ${className}`}
           style={{width: box, height: box}}>
       {!failed ? (
         <img src={iconUrl} alt={`${name} logo`} style={{width: size, height: size}} className="object-contain" onError={() => setFailed(true)} />
@@ -135,10 +135,8 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
-  const outer = engines.slice(0, 4);
-  const inner = engines.slice(4);
-  const rOuter = 180;
-  const rInner = 130;
+  const extras = ["/images/float1.png","/images/float2.png","/images/float3.png","/images/float4.png"];
+  const radius = 180;
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -159,35 +157,32 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[440px] w-[440px] md:h-[520px] md:w-[520px]">
-            {/* Outer elliptical ring, clockwise */}
-            <div className="absolute inset-0 orbit-ellipse-lg">
-              <div className="absolute inset-0 orbit-rotate">
-                {outer.map((e, i) => {
-                  const angle = (360 / outer.length) * i;
-                  return (
-                    <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rOuter}px) rotate(-${angle}deg)` }}>
-                      <OrbitLogo name={e} size={36} />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            {/* Inner elliptical ring, counter-clockwise */}
-            <div className="absolute inset-0 orbit-ellipse-sm">
-              <div className="absolute inset-0 orbit-rotate-rev">
-                {inner.map((e, i) => {
-                  const angle = (360 / inner.length) * i;
-                  return (
-                    <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${rInner}px) rotate(-${angle}deg)` }}>
-                      <OrbitLogo name={e} size={32} />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+          <div className="relative mx-auto h-[520px] w-[520px]">
             {/* Center logo smaller */}
-            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-24 w-24 md:h-28 md:w-28 object-contain" />
+            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
+            {/* Floating search engine icons */}
+            {engines.map((e, i) => {
+              const angle = (360 / engines.length) * i;
+              const x = Math.cos((angle*Math.PI)/180) * radius;
+              const y = Math.sin((angle*Math.PI)/180) * radius;
+              const floatClass = ["float-a","float-b","float-c","float-d"][i % 4];
+              return (
+                <div key={e} className={`absolute left-1/2 top-1/2 ${floatClass}`} style={{ transform: `translate(${x}px, ${y}px)` }}>
+                  <OrbitLogo name={e} size={48} />
+                </div>
+              );
+            })}
+            {/* Floating extra images provided by user */}
+            {extras.map((src, i) => {
+              const angle = 45 + (360 / extras.length) * i;
+              const r2 = radius - 60;
+              const x = Math.cos((angle*Math.PI)/180) * r2;
+              const y = Math.sin((angle*Math.PI)/180) * r2;
+              const floatClass = ["float-b","float-c","float-d","float-a"][i % 4];
+              return (
+                <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 ${floatClass}`} style={{ transform: `translate(${x}px, ${y}px)`, width: 52, height: 52 }} />
+              );
+            })}
           </div>
         </div>
       </div>
