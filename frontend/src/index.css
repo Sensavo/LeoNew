@@ -75,14 +75,14 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .reveal{opacity:0; transform: translateY(8px); will-change: opacity, transform; transition: opacity .55s ease-out, transform .55s ease-out}
 .reveal.in{opacity:1; transform: translateY(0)}
 
-/* floating swarm for hero */
-@keyframes float-a{0%{transform:translate(0,0)}50%{transform:translate(10px,-14px)}100%{transform:translate(0,0)}}
-@keyframes float-b{0%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}100%{transform:translate(0,0)}}
-@keyframes float-c{0%{transform:translate(0,0)}50%{transform:translate(8px,12px)}100%{transform:translate(0,0)}}
-@keyframes float-d{0%{transform:translate(0,0)}50%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
-.float-a{animation: float-a 10s ease-in-out infinite alternate}
-.float-b{animation: float-b 12s ease-in-out infinite alternate}
-.float-c{animation: float-c 14s ease-in-out infinite alternate}
-.float-d{animation: float-d 16s ease-in-out infinite alternate}
+/* floating swarm for hero around a fixed radius */
+@keyframes float-a{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) + 14px),calc(var(--y) - 16px))}100%{transform:translate(var(--x),var(--y))}}
+@keyframes float-b{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) - 18px),calc(var(--y) + 12px))}100%{transform:translate(var(--x),var(--y))}}
+@keyframes float-c{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) + 12px),calc(var(--y) + 16px))}100%{transform:translate(var(--x),var(--y))}}
+@keyframes float-d{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) - 14px),calc(var(--y) - 10px))}100%{transform:translate(var(--x),var(--y))}}
+.float-a{animation: float-a 10s ease-in-out infinite}
+.float-b{animation: float-b 12s ease-in-out infinite}
+.float-c{animation: float-c 14s ease-in-out infinite}
+.float-d{animation: float-d 16s ease-in-out infinite}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }

@@ -158,31 +158,32 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <div className="relative mx-auto h-[520px] w-[520px]">
-            {/* Center logo smaller */}
-            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
-            {/* Floating search engine icons */}
-            {engines.map((e, i) => {
-              const angle = (360 / engines.length) * i;
-              const x = Math.cos((angle*Math.PI)/180) * radius;
-              const y = Math.sin((angle*Math.PI)/180) * radius;
-              const floatClass = ["float-a","float-b","float-c","float-d"][i % 4];
-              return (
-                <div key={e} className={`absolute left-1/2 top-1/2 ${floatClass}`} style={{ transform: `translate(${x}px, ${y}px)` }}>
-                  <OrbitLogo name={e} size={48} />
-                </div>
-              );
-            })}
-            {/* Floating extra images provided by user */}
-            {extras.map((src, i) => {
-              const angle = 45 + (360 / extras.length) * i;
-              const r2 = radius - 60;
-              const x = Math.cos((angle*Math.PI)/180) * r2;
-              const y = Math.sin((angle*Math.PI)/180) * r2;
-              const floatClass = ["float-b","float-c","float-d","float-a"][i % 4];
-              return (
-                <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 ${floatClass}`} style={{ transform: `translate(${x}px, ${y}px)`, width: 52, height: 52 }} />
-              );
-            })}
+            {/* Center icon (your provided image), smaller and above z-index */}
+            <img src="/images/logo-hero.png" alt="center" className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
+            {/* Floating search engine icons - always below center */}
+            <div className="absolute inset-0 z-0">
+              {engines.map((e, i) => {
+                const angle = (360 / engines.length) * i;
+                const x = Math.cos((angle*Math.PI)/180) * radius;
+                const y = Math.sin((angle*Math.PI)/180) * radius;
+                const cls = ["float-a","float-b","float-c","float-d"][i % 4];
+                return (
+                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px` }}>
+                    <OrbitLogo name={e} size={48} />
+                  </div>
+                );
+              })}
+              {extras.map((src, i) => {
+                const angle = 45 + (360 / extras.length) * i;
+                const r2 = radius - 60;
+                const x = Math.cos((angle*Math.PI)/180) * r2;
+                const y = Math.sin((angle*Math.PI)/180) * r2;
+                const cls = ["float-b","float-c","float-d","float-a"][i % 4];
+                return (
+                  <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, width: 52, height: 52 }} />
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -293,7 +294,7 @@ function Showcase() {
 function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex itemscenter justify-between">
         <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Get started quickly</h3>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
