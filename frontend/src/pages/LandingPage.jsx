@@ -134,16 +134,7 @@ function Header({ onAddToChrome, onOpenVideo }) {
 
 function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
-  const positions = [
-    "top-2 left-1/2 -translate-x-1/2 drift",
-    "top-10 left-2 drift-2",
-    "top-16 right-0 drift-3",
-    "bottom-8 left-0 drift-2",
-    "bottom-2 right-12 drift",
-    "top-1/2 right-0 -translate-y-1/2 drift-3",
-    "top-1/3 left-0 drift",
-    "bottom-1/3 right-0 drift-2",
-  ];
+  const radius = 120;
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -165,15 +156,17 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <div className="relative mx-auto h-[360px] w-[360px] md:h-[420px] md:w-[420px]">
-            <img src="/images/logo-hero.png" alt="Image Searcher logo large" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 md:h-72 md:w-72 object-contain" />
-            {engines.map((e, i) => {
-              const cls = positions[i % positions.length];
-              return (
-                <div key={e} className={`absolute ${cls}`}>
-                  <OrbitLogo name={e} />
-                </div>
-              );
-            })}
+            <div className="absolute inset-0 orbit-rotate">
+              {engines.map((e, i) => {
+                const angle = (360 / engines.length) * i;
+                return (
+                  <div key={e} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)` }}>
+                    <OrbitLogo name={e} />
+                  </div>
+                );
+              })}
+            </div>
+            <img src="/images/logo-hero.png" alt="Image Searcher logo" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-40 w-40 md:h-48 md:w-48 object-contain" />
           </div>
         </div>
       </div>
