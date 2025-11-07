@@ -13,9 +13,16 @@ import { mock } from "@/mock";
 // import { LOGO_DATA_URL } from "@/assets/logoBase64";
 import { Zap, Layers, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Download, MousePointerClick, Search } from "lucide-react";
 
-function OrbitLogo({ name }) {
+function getIconPath(name) {
   const slug = (name || "").toLowerCase().replace(/\s+/g, "");
-  const iconUrl = `/brands/${slug}.svg`;
+  // Special cases for provided assets
+  if (slug === "reddit") return "/brands/reddit.webp";
+  if (slug === "tineye") return "/brands/tineye.png";
+  return `/brands/${slug}.svg`;
+}
+
+function OrbitLogo({ name }) {
+  const iconUrl = getIconPath(name);
   const [failed, setFailed] = useState(false);
   const letter = (name || "?").charAt(0).toUpperCase();
   return (
