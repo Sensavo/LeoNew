@@ -1,8 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import BrandBadge from "@/components/BrandBadge";
-// import DeviceFrame from "@/components/DeviceFrame";
-// import EngineTabs from "@/components/EngineTabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -10,7 +8,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/sonner";
 import { mock } from "@/mock";
-// import { LOGO_DATA_URL } from "@/assets/logoBase64";
 import { Zap, Layers, ExternalLink, Play, ChevronRight, Link, Image as ImageIcon, Camera, FolderOpen, Download, MousePointerClick, Search } from "lucide-react";
 
 function getIconPath(name) {
@@ -24,7 +21,7 @@ function OrbitLogo({ name, size = 48, className = "" }) {
   const iconUrl = getIconPath(name);
   const [failed, setFailed] = useState(false);
   const letter = (name || "?").charAt(0).toUpperCase();
-  const box = size + 22; // padding + ring
+  const box = size + 22;
   return (
     <span className={`inline-flex items-center justify-center rounded-full bg-white ring-1 ring-slate-200 shadow-sm pointer-events-none select-none ${className}`}
           style={{width: box, height: box}}>
@@ -54,11 +51,9 @@ export default function LandingPage() {
     return () => { document.documentElement.style.scrollBehavior = "auto"; };
   }, []);
 
-  // Simple intersection observer to reveal elements on scroll
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
-
     const els = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -67,8 +62,7 @@ export default function LandingPage() {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
@@ -134,31 +128,15 @@ function Header({ onAddToChrome, onOpenVideo }) {
 }
 
 function Hero({ onAddToChrome, onOpenVideo }) {
-  const engines = mock.engines.slice(0, 9); // we'll use up to 9 positions
+  const engines = mock.engines.slice(0, 8);
   const extras = ["/images/float1.png","/images/float2.png","/images/float3.png","/images/float4.png"];
 
-  // Rounded-rectangle frame anchors around center (clean, no overlaps)
-  const R = 180; // main distance from center
-  const A = 115; // horizontal offset for top/bottom row inside the frame
-  const B = 95;  // vertical offset for left/right column inside the frame
+  const radius = 190;
+  const midRadius = 150;
 
-  const frameAnchors = [
-    { x: -A, y: -R }, { x: 0, y: -R }, { x: A, y: -R }, // top row
-    { x: R, y: -B }, { x: R, y: 0 }, { x: R, y: B },     // right column
-    { x: A, y: R }, { x: 0, y: R }, { x: -A, y: R },     // bottom row
-    // left column middle we keep unused to avoid crowding: { x: -R, y: 0 }
-  ];
-
-  const enginePositions = engines.map((e, i) => ({ name: e, ...frameAnchors[i % frameAnchors.length] }));
-
-  // Extras placed midway between top and right, right and bottom, etc.
-  const E = 150; // radius for extras between rows/columns
-  const extraAnchors = [
-    { x: (A + R) / 2, y: -B },
-    { x: R - 20, y: (B + R) / 2 },
-    { x: -(A + R) / 2, y: B },
-    { x: -R + 20, y: -(B + R) / 2 },
-  ];
+  // Equal ring positions for engines
+  const ringAngles = engines.map((_, i) => (360 / engines.length) * i);
+  const extraAngles = [45, 135, 225, 315];
 
   return (
     <section id="hero-section" className="relative overflow-hidden">
@@ -180,27 +158,32 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[560px] w-[560px]">
+          <div className="relative mx-auto h-[520px] w-[520px]">
             {/* Center icon on top */}
             <img src="/images/logo-hero.png" alt="center" className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
 
-            {/* Engines arranged on a rounded-rect frame with gentle drift */}
+            {/* Engines - neat equal ring, simultaneous pop-in */}
             <div className="absolute inset-0 z-0">
-              {enginePositions.map((p, i) => {
-                const cls = ["float-a","float-b","float-c","float-d"][i % 4];
+              {ringAngles.map((a, i) => {
+                const x = Math.cos((a*Math.PI)/180) * radius;
+                const y = Math.sin((a*Math.PI)/180) * radius;
                 return (
-                  <div key={p.name} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${p.x}px`, "--y": `${p.y}px`, animationDelay: `${i*0.35}s` }}>
-                    <OrbitLogo name={p.name} size={48} />
+                  <div key={engines[i]} className={`absolute left-1/2 top-1/2 pop-ring`} style={{ "--x": `${x}px`, "--y": `${y}px` }}>
+                    <OrbitLogo name={engines[i]} size={44} />
                   </div>
                 );
               })}
             </div>
 
-            {/* Extras between anchors, lighter opacity */}
+            {/* Extra images on mid ring */}
             <div className="absolute inset-0 z-0">
-              {extraAnchors.map((pos, i) => (
-                <img key={i} src={extras[i % extras.length]} alt="floating" className={`absolute left-1/2 top-1/2 opacity-80 ${["float-b","float-c","float-d","float-a"][i % 4]}`} style={{ "--x": `${pos.x}px`, "--y": `${pos.y}px`, width: 44, height: 44, animationDelay: `${i*0.45}s` }} />
-              ))}
+              {extraAngles.map((a, i) => {
+                const x = Math.cos((a*Math.PI)/180) * midRadius;
+                const y = Math.sin((a*Math.PI)/180) * midRadius;
+                return (
+                  <img key={i} src={extras[i % extras.length]} alt="floating" className="absolute left-1/2 top-1/2 pop-ring opacity-90" style={{ "--x": `${x}px`, "--y": `${y}px`, width: 40, height: 40 }} />
+                );
+              })}
             </div>
           </div>
         </div>
@@ -312,7 +295,7 @@ function Showcase() {
 function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex itemscenter justify-between">
+      <div className="mb-6 flex items-center justify-between">
         <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Get started quickly</h3>
       </div>
       <div className="grid gap-6 md:grid-cols-2">

@@ -72,17 +72,15 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .section-alt-2{background: hsl(210 40% 98% / 0.5)}
 
 /* simple reveal animation */
-.reveal{opacity:0; transform: translateY(8px); will-change: opacity, transform; transition: opacity .55s ease-out, transform .55s ease-out}
+.reveal{opacity:0; transform: translateY(8px); will-change: opacity, transform; transition: opacity .35s ease-out, transform .35s ease-out}
 .reveal.in{opacity:1; transform: translateY(0)}
 
-/* floating swarm for hero around a fixed radius (smaller amplitudes for neat layout) */
-@keyframes float-a{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) + 8px),calc(var(--y) - 8px))}100%{transform:translate(var(--x),var(--y))}}
-@keyframes float-b{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) - 8px),calc(var(--y) + 7px))}100%{transform:translate(var(--x),var(--y))}}
-@keyframes float-c{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) + 7px),calc(var(--y) + 8px))}100%{transform:translate(var(--x),var(--y))}}
-@keyframes float-d{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x) - 7px),calc(var(--y) - 6px))}100%{transform:translate(var(--x),var(--y))}}
-.float-a{animation: float-a 9s ease-in-out infinite}
-.float-b{animation: float-b 11s ease-in-out infinite}
-.float-c{animation: float-c 13s ease-in-out infinite}
-.float-d{animation: float-d 15s ease-in-out infinite}
+/* ring pop-in for hero icons - simultaneous, quick */
+@keyframes ring-pop{0%{opacity:0; transform: translate(var(--x),var(--y)) scale(.94)}100%{opacity:1; transform: translate(var(--x),var(--y)) scale(1)}}
+.pop-ring{animation: ring-pop .35s ease-out both}
+
+/* optional gentle micro-drift (disabled by default) */
+@keyframes micro-drift{0%{transform: translate(var(--x),var(--y))}50%{transform: translate(calc(var(--x) + 3px),calc(var(--y) - 3px))}100%{transform: translate(var(--x),var(--y))}}
+.micro-drift{animation: micro-drift 8s ease-in-out infinite}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
