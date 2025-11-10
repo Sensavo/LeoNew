@@ -136,7 +136,17 @@ function Header({ onAddToChrome, onOpenVideo }) {
 function Hero({ onAddToChrome, onOpenVideo }) {
   const engines = mock.engines.slice(0, 8);
   const extras = ["/images/float1.png","/images/float2.png","/images/float3.png","/images/float4.png"];
-  const radius = 180;
+
+  // Define neat anchor angles (no overlap): 6 outer + 3 inner
+  const outerAngles = [0, 60, 120, 180, 240, 300];
+  const innerAngles = [30, 150, 270];
+  const outer = engines.slice(0, Math.min(outerAngles.length, engines.length));
+  const inner = engines.slice(outer.length, Math.min(outer.length + innerAngles.length, engines.length));
+
+  const rOuter = 200;
+  const rInner = 135;
+  const rMid = 165; // for extra images
+
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
@@ -157,30 +167,49 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[520px] w-[520px]">
-            {/* Center icon (your provided image), smaller and above z-index */}
+          <div className="relative mx-auto h-[560px] w-[560px]">
+            {/* Center icon with highest z-index */}
             <img src="/images/logo-hero.png" alt="center" className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
-            {/* Floating search engine icons - always below center */}
+
+            {/* Outer ring floats */}
             <div className="absolute inset-0 z-0">
-              {engines.map((e, i) => {
-                const angle = (360 / engines.length) * i;
-                const x = Math.cos((angle*Math.PI)/180) * radius;
-                const y = Math.sin((angle*Math.PI)/180) * radius;
+              {outer.map((e, i) => {
+                const a = outerAngles[i % outerAngles.length];
+                const x = Math.cos((a*Math.PI)/180) * rOuter;
+                const y = Math.sin((a*Math.PI)/180) * rOuter;
                 const cls = ["float-a","float-b","float-c","float-d"][i % 4];
                 return (
-                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px` }}>
+                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, animationDelay: `${i*0.4}s` }}>
                     <OrbitLogo name={e} size={48} />
                   </div>
                 );
               })}
-              {extras.map((src, i) => {
-                const angle = 45 + (360 / extras.length) * i;
-                const r2 = radius - 60;
-                const x = Math.cos((angle*Math.PI)/180) * r2;
-                const y = Math.sin((angle*Math.PI)/180) * r2;
+            </div>
+
+            {/* Inner ring floats (smaller drift) */}
+            <div className="absolute inset-0 z-0">
+              {inner.map((e, i) => {
+                const a = innerAngles[i % innerAngles.length];
+                const x = Math.cos((a*Math.PI)/180) * rInner;
+                const y = Math.sin((a*Math.PI)/180) * rInner;
                 const cls = ["float-b","float-c","float-d","float-a"][i % 4];
                 return (
-                  <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, width: 52, height: 52 }} />
+                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, animationDelay: `${i*0.5}s` }}>
+                    <OrbitLogo name={e} size={44} />
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Mid ring extra images with lower opacity */}
+            <div className="absolute inset-0 z-0">
+              {extras.map((src, i) => {
+                const a = 30 + (360 / extras.length) * i;
+                const x = Math.cos((a*Math.PI)/180) * rMid;
+                const y = Math.sin((a*Math.PI)/180) * rMid;
+                const cls = ["float-c","float-d","float-a","float-b"][i % 4];
+                return (
+                  <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 opacity-80 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, width: 44, height: 44, animationDelay: `${i*0.6}s` }} />
                 );
               })}
             </div>
@@ -294,7 +323,7 @@ function Showcase() {
 function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex itemscenter justify-between">
+      <div className="mb-6 flex items-center justify-between">
         <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Get started quickly</h3>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
