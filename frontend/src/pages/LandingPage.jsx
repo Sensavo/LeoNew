@@ -134,18 +134,31 @@ function Header({ onAddToChrome, onOpenVideo }) {
 }
 
 function Hero({ onAddToChrome, onOpenVideo }) {
-  const engines = mock.engines.slice(0, 8);
+  const engines = mock.engines.slice(0, 9); // we'll use up to 9 positions
   const extras = ["/images/float1.png","/images/float2.png","/images/float3.png","/images/float4.png"];
 
-  // Define neat anchor angles (no overlap): 6 outer + 3 inner
-  const outerAngles = [0, 60, 120, 180, 240, 300];
-  const innerAngles = [30, 150, 270];
-  const outer = engines.slice(0, Math.min(outerAngles.length, engines.length));
-  const inner = engines.slice(outer.length, Math.min(outer.length + innerAngles.length, engines.length));
+  // Rounded-rectangle frame anchors around center (clean, no overlaps)
+  const R = 180; // main distance from center
+  const A = 115; // horizontal offset for top/bottom row inside the frame
+  const B = 95;  // vertical offset for left/right column inside the frame
 
-  const rOuter = 200;
-  const rInner = 135;
-  const rMid = 165; // for extra images
+  const frameAnchors = [
+    { x: -A, y: -R }, { x: 0, y: -R }, { x: A, y: -R }, // top row
+    { x: R, y: -B }, { x: R, y: 0 }, { x: R, y: B },     // right column
+    { x: A, y: R }, { x: 0, y: R }, { x: -A, y: R },     // bottom row
+    // left column middle we keep unused to avoid crowding: { x: -R, y: 0 }
+  ];
+
+  const enginePositions = engines.map((e, i) => ({ name: e, ...frameAnchors[i % frameAnchors.length] }));
+
+  // Extras placed midway between top and right, right and bottom, etc.
+  const E = 150; // radius for extras between rows/columns
+  const extraAnchors = [
+    { x: (A + R) / 2, y: -B },
+    { x: R - 20, y: (B + R) / 2 },
+    { x: -(A + R) / 2, y: B },
+    { x: -R + 20, y: -(B + R) / 2 },
+  ];
 
   return (
     <section id="hero-section" className="relative overflow-hidden">
@@ -168,50 +181,26 @@ function Hero({ onAddToChrome, onOpenVideo }) {
         </div>
         <div className="relative reveal">
           <div className="relative mx-auto h-[560px] w-[560px]">
-            {/* Center icon with highest z-index */}
+            {/* Center icon on top */}
             <img src="/images/logo-hero.png" alt="center" className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
 
-            {/* Outer ring floats */}
+            {/* Engines arranged on a rounded-rect frame with gentle drift */}
             <div className="absolute inset-0 z-0">
-              {outer.map((e, i) => {
-                const a = outerAngles[i % outerAngles.length];
-                const x = Math.cos((a*Math.PI)/180) * rOuter;
-                const y = Math.sin((a*Math.PI)/180) * rOuter;
+              {enginePositions.map((p, i) => {
                 const cls = ["float-a","float-b","float-c","float-d"][i % 4];
                 return (
-                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, animationDelay: `${i*0.4}s` }}>
-                    <OrbitLogo name={e} size={48} />
+                  <div key={p.name} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${p.x}px`, "--y": `${p.y}px`, animationDelay: `${i*0.35}s` }}>
+                    <OrbitLogo name={p.name} size={48} />
                   </div>
                 );
               })}
             </div>
 
-            {/* Inner ring floats (smaller drift) */}
+            {/* Extras between anchors, lighter opacity */}
             <div className="absolute inset-0 z-0">
-              {inner.map((e, i) => {
-                const a = innerAngles[i % innerAngles.length];
-                const x = Math.cos((a*Math.PI)/180) * rInner;
-                const y = Math.sin((a*Math.PI)/180) * rInner;
-                const cls = ["float-b","float-c","float-d","float-a"][i % 4];
-                return (
-                  <div key={e} className={`absolute left-1/2 top-1/2 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, animationDelay: `${i*0.5}s` }}>
-                    <OrbitLogo name={e} size={44} />
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Mid ring extra images with lower opacity */}
-            <div className="absolute inset-0 z-0">
-              {extras.map((src, i) => {
-                const a = 30 + (360 / extras.length) * i;
-                const x = Math.cos((a*Math.PI)/180) * rMid;
-                const y = Math.sin((a*Math.PI)/180) * rMid;
-                const cls = ["float-c","float-d","float-a","float-b"][i % 4];
-                return (
-                  <img key={src} src={src} alt="floating" className={`absolute left-1/2 top-1/2 opacity-80 ${cls}`} style={{ "--x": `${x}px`, "--y": `${y}px`, width: 44, height: 44, animationDelay: `${i*0.6}s` }} />
-                );
-              })}
+              {extraAnchors.map((pos, i) => (
+                <img key={i} src={extras[i % extras.length]} alt="floating" className={`absolute left-1/2 top-1/2 opacity-80 ${["float-b","float-c","float-d","float-a"][i % 4]}`} style={{ "--x": `${pos.x}px`, "--y": `${pos.y}px`, width: 44, height: 44, animationDelay: `${i*0.45}s` }} />
+              ))}
             </div>
           </div>
         </div>
@@ -323,7 +312,7 @@ function Showcase() {
 function QuickStart({ onAddToChrome, onOpenVideo }) {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex itemscenter justify-between">
         <h3 className="text-[28px] font-extrabold" style={{fontFamily:"Manrope"}}>Get started quickly</h3>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
