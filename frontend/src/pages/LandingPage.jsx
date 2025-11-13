@@ -100,6 +100,17 @@ export default function LandingPage() {
 
       <FooterClean />
     </div>
+      {/* Designer credit - subtle bottom-right badge */
+      <a
+        href="https://www.happydesign.pro/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Designed by HAPPY (opens in a new tab)"
+        className="fixed bottom-3 right-3 z-40 select-none rounded-full bg-white/70 px-3 py-1 text-[11px] font-medium text-slate-600 shadow-sm ring-1 ring-slate-200 backdrop-blur hover:bg-white hover:text-slate-700"
+      >
+        Designed by <span className="ml-1 font-semibold text-slate-700">HAPPY</span>
+      </a>
+
   );
 }
 
