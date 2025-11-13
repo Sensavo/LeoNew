@@ -140,15 +140,17 @@ function Header({ onAddToChrome, onOpenVideo }) {
 }
 
 function Hero({ onAddToChrome, onOpenVideo }) {
-  const engines = mock.engines.slice(0, 8);
-  const extras = ["/images/float1.png","/images/float2.png","/images/float3.png","/images/float4.png"];
+  const engines = mock.engines; // use full list for grid
+  const gridIcons = engines.slice(0, 16);
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(null);
 
-  const radius = 190;
-  const midRadius = 150;
-
-  // Equal ring positions for engines
-  const ringAngles = engines.map((_, i) => (360 / engines.length) * i);
-  const extraAngles = [45, 135, 225, 315];
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActive((i) => (i + 1) % gridIcons.length);
+    }, 1200);
+    return () => clearInterval(id);
+  }, [gridIcons.length]);
 
   return (
     <section id="hero-section" className="relative overflow-hidden">
@@ -170,33 +172,28 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[520px] w-[520px]">
-            {/* Center icon on top */}
-            <img src="/images/logo-hero.png" alt="center" className="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 md:h-24 md:w-24 object-contain" />
-
-            {/* Engines - neat equal ring, simultaneous pop-in */}
-            <div className="absolute inset-0 z-0">
-              {ringAngles.map((a, i) => {
-                const x = Math.cos((a*Math.PI)/180) * radius;
-                const y = Math.sin((a*Math.PI)/180) * radius;
+          <div className="relative mx-auto h-[520px] w-full max-w-[520px]">
+            <div className="grid grid-cols-4 gap-4">
+              {gridIcons.map((name, i) => {
+                const isActive = hovered === i || (hovered === null && active === i);
                 return (
-                  <div key={engines[i]} className={`absolute left-1/2 top-1/2 pop-ring`} style={{ "--x": `${x}px`, "--y": `${y}px` }}>
-                    <OrbitLogo name={engines[i]} size={44} />
-                  </div>
+                  <button
+                    key={`${name}-${i}`}
+                    type="button"
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
+                    className={`group relative h-28 rounded-2xl transition-transform duration-200 focus:outline-none ring-1 ring-slate-200 bg-white/70 hover:scale-[1.03] ${isActive ? 'ring-2 ring-primary bg-white scale-[1.04]' : ''}`}
+                    aria-label={`Choose ${name}`}
+                  >
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[rgba(155,93,229,.06)] to-[rgba(241,91,181,.06)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="relative z-10 grid h-full place-items-center">
+                      <OrbitLogo name={name} size={44} className={isActive ? 'scale-110' : ''} />
+                    </div>
+                  </button>
                 );
               })}
             </div>
-
-            {/* Extra images on mid ring */}
-            <div className="absolute inset-0 z-0">
-              {extraAngles.map((a, i) => {
-                const x = Math.cos((a*Math.PI)/180) * midRadius;
-                const y = Math.sin((a*Math.PI)/180) * midRadius;
-                return (
-                  <img key={i} src={extras[i % extras.length]} alt="floating" className="absolute left-1/2 top-1/2 pop-ring opacity-90" style={{ "--x": `${x}px`, "--y": `${y}px`, width: 40, height: 40 }} />
-                );
-              })}
-            </div>
+            <p className="mt-4 text-center text-xs text-slate-500">Hover to preview engines — auto‑cycles to suggest a choice.</p>
           </div>
         </div>
       </div>
