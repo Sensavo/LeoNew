@@ -99,7 +99,7 @@ export default function LandingPage() {
       </Dialog>
 
       <FooterClean />
-    </div>
+
       {/* Designer credit - subtle bottom-right badge */}
       <a
         href="https://www.happydesign.pro/"
@@ -110,6 +110,7 @@ export default function LandingPage() {
       >
         Designed by <span className="ml-1 font-semibold text-slate-700">HAPPY</span>
       </a>
+    </div>
 
   );
 }
