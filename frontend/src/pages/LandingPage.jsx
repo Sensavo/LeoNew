@@ -100,7 +100,7 @@ export default function LandingPage() {
 
       <FooterClean />
     </div>
-      {/* Designer credit - subtle bottom-right badge */
+      {/* Designer credit - subtle bottom-right badge */}
       <a
         href="https://www.happydesign.pro/"
         target="_blank"
