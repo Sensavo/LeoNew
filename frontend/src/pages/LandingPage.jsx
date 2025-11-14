@@ -361,7 +361,10 @@ function FooterClean() {
         </div>
       </div>
       <div className="py-4">
-        <div className="mx-auto max-w-6xl px-6 text-left md:text-right text-xs text-slate-500">© 2025 Image Searcher. All rights reserved. · <a href="https://www.happydesign.pro/" target="_blank" rel="noopener noreferrer" className="hover:underline">Designed by HAPPY</a></div>
+        <div className="mx-auto max-w-6xl px-6 text-xs text-slate-500 flex items-center justify-between">
+          <div className="text-left">© 2025 Image Searcher. All rights reserved.</div>
+          <a href="https://www.happydesign.pro/" target="_blank" rel="noopener noreferrer" className="hover:underline text-right">Designed by HAPPY</a>
+        </div>
       </div>
     </footer>
   );
