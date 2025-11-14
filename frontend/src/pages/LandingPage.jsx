@@ -161,28 +161,23 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[520px] w-full max-w-[520px]">
+          <div className="relative mx-auto h-[560px] w-full max-w-[560px] mt-6">
             <div className="grid grid-cols-4 gap-4">
               {gridIcons.map((name, i) => {
-                const isActive = hovered === i || (hovered === null && active === i);
+                const isActive = (hovered === null && active === i);
                 return (
-                  <button
+                  <div
                     key={`${name}-${i}`}
-                    type="button"
-                    onMouseEnter={() => setHovered(i)}
-                    onMouseLeave={() => setHovered(null)}
-                    className={`group relative h-28 rounded-2xl transition-transform duration-200 focus:outline-none ring-1 ring-slate-200 bg-white/70 hover:scale-[1.03] ${isActive ? 'ring-2 ring-primary bg-white scale-[1.04]' : ''}`}
-                    aria-label={`Choose ${name}`}
+                    className={`relative h-28 rounded-2xl ring-1 ring-slate-200 bg-white/70 ${isActive ? 'ring-2 ring-primary bg-white' : ''}`}
                   >
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[rgba(155,93,229,.06)] to-[rgba(241,91,181,.06)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="relative z-10 grid h-full place-items-center">
-                      <OrbitLogo name={name} size={44} className={isActive ? 'scale-110' : ''} />
+                      <OrbitLogo name={name} size={44} />
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
-            <p className="mt-4 text-center text-xs text-slate-500">Hover to preview engines — auto‑cycles to suggest a choice.</p>
+            <p className="mt-4 text-center text-xs text-slate-500">And more than 30 other</p>
           </div>
         </div>
       </div>
