@@ -187,7 +187,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
 
 const EnginesStrip = React.forwardRef(function EnginesStrip(_, ref) {
   return (
-    <section ref={ref} id="engines" className="relative border-y bg-white/70">
+    <section ref={ref} id="engines" className="relative border-y bg-white/70 -mt-4 md:-mt-6">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-10 px-6 py-5 overflow-x-auto">
         {mock.engines.map((e) => (
           <BrandBadge key={e} name={e} />
