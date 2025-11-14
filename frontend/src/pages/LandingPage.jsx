@@ -73,8 +73,8 @@ export default function LandingPage() {
       <main>
         <Hero onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <EnginesStrip refEl={enginesRef} />
-        <HowItWorks />
         <ModesGrid />
+        <HowItWorks />
         <Showcase />
         <QuickStart onAddToChrome={onAddToChrome} onOpenVideo={() => setOpen(true)} />
         <FAQAccordion />
