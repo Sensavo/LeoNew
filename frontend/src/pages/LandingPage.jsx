@@ -161,7 +161,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
           </div>
         </div>
         <div className="relative reveal">
-          <div className="relative mx-auto h-[560px] w-full max-w-[560px] mt-6">
+          <div className="relative mx-auto h-[520px] w-full max-w-[560px] md:mt-2 mt-4">
             <div className="grid grid-cols-4 gap-4">
               {gridIcons.map((name, i) => {
                 const isActive = (hovered === null && active === i);
