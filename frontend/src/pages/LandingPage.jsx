@@ -168,7 +168,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
                 return (
                   <div
                     key={`${name}-${i}`}
-                    className={`relative h-28 rounded-2xl ring-1 ring-slate-200 bg-white/70 ${isActive ? 'ring-2 ring-primary bg-white' : ''}`}
+                    className={`relative h-28 rounded-2xl ring-1 ring-slate-200 bg-white/70 ${isActive ? 'ring-2 ring-primary bg-white active-tile' : ''}`}
                   >
                     <div className="relative z-10 grid h-full place-items-center">
                       <OrbitLogo name={name} size={44} />
