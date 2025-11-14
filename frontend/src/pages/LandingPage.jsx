@@ -266,7 +266,7 @@ function Showcase() {
   return (
     <section id="showcase" className="section-alt">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="mb-6 flex items-end justify-between reveal">
+        <div className="mb-6 flex items-end justify-between reveal in">
           <div>
             <h2 className="text-[40px] font-extrabold" style={{fontFamily:"Manrope"}}>In action</h2>
             <p className="mt-2 text-slate-600">See Image Searcher in real workflows.</p>
