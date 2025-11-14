@@ -82,6 +82,10 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 /* optional gentle micro-drift (disabled by default) */
 @keyframes micro-drift{0%{transform: translate(var(--x),var(--y))}50%{transform: translate(calc(var(--x) + 3px),calc(var(--y) - 3px))}100%{transform: translate(var(--x),var(--y))}}
 .micro-drift{animation: micro-drift 8s ease-in-out infinite}
+/* highlight pulse for hero active tile */
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(124,58,237,.35)}70%{box-shadow:0 0 0 8px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+.active-tile{animation:pulse-ring 1.2s ease-out infinite}
+
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 
