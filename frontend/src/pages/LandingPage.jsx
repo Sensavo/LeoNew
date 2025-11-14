@@ -144,7 +144,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 wave-bg" />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-16 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 pb-16 pt-16 md:grid-cols-2 md:pb-24 md:pt-24">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-5">
             <Badge className="bg-slate-900 text-white">New</Badge>
