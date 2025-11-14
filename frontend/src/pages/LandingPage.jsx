@@ -274,7 +274,7 @@ function Showcase() {
           <a className="text-primary hover:underline text-sm" href="#faq">See FAQ</a>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3 stagger-parent">
-          <Card className="md:col-span-2 overflow-hidden soft-shadow reveal stagger-child" style={{"--d":0}}><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
+          <Card className="md:col-span-2 overflow-hidden soft-shadow reveal stagger-child" style={{"--d":0}}><CardContent className="p-0"><div className="relative aspect-[16/9] reveal stagger-child" style={{"--d":0.2}}><img src={shots[1]} alt="Screenshot large" className="h-full w-full object-cover" /></div></CardContent></Card>
           <div className="grid gap-6">
             <Card className="overflow-hidden soft-shadow reveal stagger-child" style={{"--d":1}}><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[0]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
             <Card className="overflow-hidden soft-shadow reveal stagger-child" style={{"--d":2}}><CardContent className="p-0"><div className="relative aspect-[16/9]"><img src={shots[2]} alt="Screenshot" className="h-full w-full object-cover" /></div></CardContent></Card>
