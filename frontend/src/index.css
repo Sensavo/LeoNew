@@ -84,3 +84,9 @@ code{font-family:source-code-pro,Menlo,Monaco,Consolas,"Courier New",monospace}
 .micro-drift{animation: micro-drift 8s ease-in-out infinite}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* showcase cards subtle stagger */
+.stagger-parent{--d:0}
+.stagger-child{opacity:0; transform: translateY(6px); animation: stagger-fade .36s ease-out forwards; animation-delay: calc(var(--d) * 80ms)}
+@keyframes stagger-fade{to{opacity:1; transform: translateY(0)}}
+
