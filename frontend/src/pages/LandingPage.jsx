@@ -137,7 +137,7 @@ function Hero({ onAddToChrome, onOpenVideo }) {
   useEffect(() => {
     const id = setInterval(() => {
       setActive((i) => (i + 1) % gridIcons.length);
-    }, 1200);
+    }, 900);
     return () => clearInterval(id);
   }, [gridIcons.length]);
 
