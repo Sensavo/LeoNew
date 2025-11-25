@@ -1,12 +1,12 @@
 import React from "react";
+import { LOGO_DATA_URL } from "@/assets/logoBase64";
 
 export const BrandLogo = ({ className = "", withText = true }) => {
-  const logoUrl = "https://customer-assets.emergentagent.com/job_page-polish-3/artifacts/ongqd0nc_logo_img.png";
   const [failed, setFailed] = React.useState(false);
   return (
     <a href="/" className={`flex items-center gap-2 ${className}`} aria-label="Image Searcher home">
       {!failed ? (
-        <img src={logoUrl} alt="Image Searcher logo" className="h-8 w-auto object-contain" onError={() => setFailed(true)} />
+        <img src={LOGO_DATA_URL} alt="Image Searcher logo" className="h-8 w-auto object-contain" onError={() => setFailed(true)} />
       ) : (
         <div className="h-8 w-8 rounded bg-slate-200" />
       )}
