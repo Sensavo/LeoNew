@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the AI PC Protect 'About' page at https://about-aipcmy.preview.emergentagent.com"
+user_problem_statement: "Test the AI PC Protect 'About' page at https://intel-gathering.preview.emergentagent.com"
 
 frontend:
   - task: "Header Component"
@@ -262,7 +262,7 @@ test_plan:
 
 agent_communication:
     - agent: "testing"
-      message: "All components have been implemented according to requirements. Starting comprehensive UI testing of the About page at https://about-aipcmy.preview.emergentagent.com. Will test all sections, responsive behavior, and hover effects."
+      message: "All components have been implemented according to requirements. Starting comprehensive UI testing of the About page at https://intel-gathering.preview.emergentagent.com. Will test all sections, responsive behavior, and hover effects."
     - agent: "testing"
       message: "🎉 COMPREHENSIVE TESTING COMPLETED SUCCESSFULLY! All 9 tasks tested and working perfectly. The AI PC Protect About page is fully functional with all required components: ✅ Header with logo and navigation ✅ Hero section with badge, heading, CTA buttons, and stats ✅ Expertise section with 6 cards and HTTP research section ✅ Proactive section with checklist ✅ Clients section with all 8 companies ✅ CTA section with contact buttons ✅ Footer with all sections ✅ Responsive design (mobile/tablet) ✅ Hover effects on interactive elements. Screenshots captured for documentation. Ready for production use."
     - agent: "testing"
