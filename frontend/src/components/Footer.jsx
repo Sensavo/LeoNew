@@ -43,7 +43,7 @@ export const Footer = () => {
       </div>
       
       {/* Designer Credit - Bottom Badge */}
-      <div className="w-full bg-muted/30 py-2">
+      <div className="w-full bg-black/40 py-2">
         <a 
           href="https://www.happydesign.pro/" 
           target="_blank" 
