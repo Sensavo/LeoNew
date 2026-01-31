@@ -1,35 +1,35 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    logo: 'https://logo.clearbit.com/microsoft.com'
+    logo: 'https://img.icons8.com/color/200/microsoft.png'
   },
   { 
     name: 'Malwarebytes', 
-    logo: 'https://logo.clearbit.com/malwarebytes.com'
+    logo: 'https://img.icons8.com/color/200/malwarebytes.png'
   },
   { 
     name: 'Wells Fargo', 
-    logo: 'https://logo.clearbit.com/wellsfargo.com'
+    logo: 'https://img.icons8.com/color/200/wells-fargo.png'
   },
   { 
     name: 'Spotify', 
-    logo: 'https://logo.clearbit.com/spotify.com'
+    logo: 'https://img.icons8.com/color/200/spotify.png'
   },
   { 
     name: 'AirBNB', 
-    logo: 'https://logo.clearbit.com/airbnb.com'
+    logo: 'https://img.icons8.com/color/200/airbnb.png'
   },
   { 
     name: 'Zoom', 
-    logo: 'https://logo.clearbit.com/zoom.us'
+    logo: 'https://img.icons8.com/color/200/zoom.png'
   },
   { 
     name: 'US Postal Service', 
-    logo: 'https://logo.clearbit.com/usps.com'
+    logo: 'https://img.icons8.com/color/200/us-post.png'
   },
   { 
     name: 'Saks Fifth Ave', 
-    logo: 'https://logo.clearbit.com/saksfifthavenue.com'
+    logo: 'https://img.icons8.com/color/200/shopping-bag.png'
   },
 ];
 
