@@ -67,13 +67,19 @@ export const ClientsSection = () => {
               key={index}
               className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-6 flex flex-col items-center justify-center hover-lift group min-h-[140px]"
             >
-              <div className="w-full h-12 flex items-center justify-center mb-3">
-                <img 
-                  src={client.logo} 
-                  alt={client.name}
-                  className="max-h-10 max-w-[120px] object-contain brightness-0 invert opacity-60 group-hover:opacity-100 transition-opacity"
-                />
-              </div>
+              {client.logo ? (
+                <div className="w-full h-12 flex items-center justify-center mb-3">
+                  <img 
+                    src={client.logo} 
+                    alt={client.name}
+                    className="max-h-10 max-w-[80px] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+                  />
+                </div>
+              ) : (
+                <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
+                  <span className="text-lg font-bold text-primary">S5</span>
+                </div>
+              )}
               <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors text-center">
                 {client.name}
               </span>
