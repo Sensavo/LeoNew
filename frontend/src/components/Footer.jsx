@@ -40,6 +40,21 @@ export const Footer = () => {
             Contact Us
           </a>
         </div>
+
+        {/* Designer Credit */}
+        <div className="mt-8 pt-6 border-t border-border/50 text-center">
+          <span className="text-xs text-muted-foreground/60">
+            designed by{' '}
+            <a 
+              href="https://www.happydesign.pro/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              happydesign
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );
