@@ -1,7 +1,7 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    initials: 'MS'
+    logo: 'https://cdn.simpleicons.org/microsoft/white'
   },
   { 
     name: 'Malwarebytes', 
@@ -9,7 +9,7 @@ const clients = [
   },
   { 
     name: 'Wells Fargo', 
-    initials: 'WF'
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Wells_Fargo_Bank.svg/200px-Wells_Fargo_Bank.svg.png'
   },
   { 
     name: 'Spotify', 
@@ -25,15 +25,15 @@ const clients = [
   },
   { 
     name: 'US Postal Inspection Service', 
-    initials: 'USPIS'
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/USPS_Eagle_Symbol.svg/200px-USPS_Eagle_Symbol.svg.png'
   },
   { 
     name: 'Saks Fifth Ave', 
-    initials: 'S5A'
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Saks_Fifth_Avenue_Logo.svg/200px-Saks_Fifth_Avenue_Logo.svg.png'
   },
   { 
     name: "Macy's", 
-    initials: 'M'
+    logo: 'https://cdn.simpleicons.org/macys/white'
   },
   { 
     name: 'Winning Poker Network', 
@@ -83,12 +83,21 @@ export const ClientsSection = () => {
               className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-6 flex flex-col items-center justify-center hover-lift group min-h-[120px]"
             >
               {client.logo ? (
-                <div className="w-full h-10 flex items-center justify-center mb-3">
+                <div className="w-full h-12 flex items-center justify-center mb-3">
                   <img 
                     src={client.logo} 
                     alt={client.name}
-                    className="max-h-8 max-w-[70px] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+                    className="max-h-10 max-w-[100px] object-contain opacity-70 group-hover:opacity-100 transition-opacity filter brightness-0 invert"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
                   />
+                  <div 
+                    className="w-10 h-10 rounded-lg bg-primary/20 items-center justify-center group-hover:bg-primary/30 transition-colors hidden"
+                  >
+                    <span className="text-xs font-bold text-primary">{client.name.substring(0, 2).toUpperCase()}</span>
+                  </div>
                 </div>
               ) : (
                 <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
