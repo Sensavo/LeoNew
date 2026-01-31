@@ -1,35 +1,35 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg'
+    logo: 'https://logo.clearbit.com/microsoft.com'
   },
   { 
     name: 'Malwarebytes', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Malwarebytes_Logo_%282016%29.svg'
+    logo: 'https://logo.clearbit.com/malwarebytes.com'
   },
   { 
     name: 'Wells Fargo', 
-    logo: 'https://cdn.brandfetch.io/id7Hk1yebW/w/400/h/400/theme/dark/icon.png?c=1bfwsmEH20zzEfSNTed'
+    logo: 'https://logo.clearbit.com/wellsfargo.com'
   },
   { 
     name: 'Spotify', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg'
+    logo: 'https://logo.clearbit.com/spotify.com'
   },
   { 
     name: 'AirBNB', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg'
+    logo: 'https://logo.clearbit.com/airbnb.com'
   },
   { 
     name: 'Zoom', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Zoom_Logo_2022.svg'
+    logo: 'https://logo.clearbit.com/zoom.us'
   },
   { 
     name: 'US Postal Service', 
-    logo: 'https://cdn.brandfetch.io/idtcjMbj4u/w/400/h/400/theme/dark/icon.png?c=1bfwsmEH20zzEfSNTed'
+    logo: 'https://logo.clearbit.com/usps.com'
   },
   { 
     name: 'Saks Fifth Ave', 
-    logo: 'https://cdn.brandfetch.io/idfNl4xR4i/theme/dark/logo.svg?c=1bfwsmEH20zzEfSNTed'
+    logo: 'https://logo.clearbit.com/saksfifthavenue.com'
   },
 ];
 
