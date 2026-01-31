@@ -9,7 +9,9 @@ const clients = [
   },
   { 
     name: 'Wells Fargo', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Wells_Fargo_Bank.svg/200px-Wells_Fargo_Bank.svg.png'
+    // Wells Fargo doesn't have simple icon, use text-based fallback
+    textLogo: 'WELLS FARGO',
+    logoStyle: 'text'
   },
   { 
     name: 'Spotify', 
@@ -25,31 +27,66 @@ const clients = [
   },
   { 
     name: 'US Postal Inspection Service', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/USPS_Eagle_Symbol.svg/200px-USPS_Eagle_Symbol.svg.png'
+    // USPS logo
+    textLogo: 'USPS',
+    logoStyle: 'badge'
   },
   { 
-    name: 'Saks Fifth Ave', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Saks_Fifth_Avenue_Logo.svg/200px-Saks_Fifth_Avenue_Logo.svg.png'
+    name: 'Saks Fifth Avenue', 
+    textLogo: 'SAKS',
+    logoStyle: 'text'
   },
   { 
     name: "Macy's", 
+    // Macy's star logo
     logo: 'https://cdn.simpleicons.org/macys/white'
   },
   { 
     name: 'Winning Poker Network', 
-    initials: 'WPN'
+    textLogo: 'WPN',
+    logoStyle: 'badge'
   },
   { 
     name: 'CXracing', 
-    initials: 'CX'
+    textLogo: 'CXR',
+    logoStyle: 'badge'
   },
   { 
     name: 'Tris', 
-    initials: 'TR'
+    textLogo: 'TRIS',
+    logoStyle: 'badge'
   },
 ];
 
 export const ClientsSection = () => {
+  const renderLogo = (client) => {
+    if (client.logo) {
+      return (
+        <div className="w-full h-12 flex items-center justify-center mb-3">
+          <img 
+            src={client.logo} 
+            alt={client.name}
+            className="max-h-10 max-w-[100px] object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+          />
+        </div>
+      );
+    } else if (client.logoStyle === 'text') {
+      return (
+        <div className="w-full h-12 flex items-center justify-center mb-3">
+          <span className="text-lg font-bold tracking-wider text-white/70 group-hover:text-white transition-colors">
+            {client.textLogo}
+          </span>
+        </div>
+      );
+    } else {
+      return (
+        <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
+          <span className="text-sm font-bold text-primary">{client.textLogo}</span>
+        </div>
+      );
+    }
+  };
+
   return (
     <section id="clients" className="relative py-20 sm:py-24 overflow-hidden">
       {/* Background */}
@@ -80,30 +117,9 @@ export const ClientsSection = () => {
           {clients.map((client, index) => (
             <div
               key={index}
-              className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-6 flex flex-col items-center justify-center hover-lift group min-h-[120px]"
+              className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-6 flex flex-col items-center justify-center hover-lift group min-h-[130px]"
             >
-              {client.logo ? (
-                <div className="w-full h-12 flex items-center justify-center mb-3">
-                  <img 
-                    src={client.logo} 
-                    alt={client.name}
-                    className="max-h-10 max-w-[100px] object-contain opacity-70 group-hover:opacity-100 transition-opacity filter brightness-0 invert"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                      e.target.nextSibling.style.display = 'flex';
-                    }}
-                  />
-                  <div 
-                    className="w-10 h-10 rounded-lg bg-primary/20 items-center justify-center group-hover:bg-primary/30 transition-colors hidden"
-                  >
-                    <span className="text-xs font-bold text-primary">{client.name.substring(0, 2).toUpperCase()}</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
-                  <span className="text-xs font-bold text-primary">{client.initials}</span>
-                </div>
-              )}
+              {renderLogo(client)}
               <span className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors text-center">
                 {client.name}
               </span>
