@@ -1,7 +1,7 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    logo: 'https://cdn.simpleicons.org/windows11/white'
+    initials: 'MS'
   },
   { 
     name: 'Malwarebytes', 
