@@ -40,18 +40,18 @@ export const Footer = () => {
             Contact Us
           </a>
         </div>
-
-        {/* Designer Credit */}
-        <div className="mt-6 text-center">
-          <a 
-            href="https://www.happydesign.pro/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-[10px] text-muted-foreground/40 hover:text-muted-foreground/60 transition-colors"
-          >
-            designed by happydesign
-          </a>
-        </div>
+      </div>
+      
+      {/* Designer Credit - Bottom Badge */}
+      <div className="w-full bg-muted/30 py-2">
+        <a 
+          href="https://www.happydesign.pro/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="block text-center text-[11px] text-muted-foreground/50 hover:text-muted-foreground/70 transition-colors"
+        >
+          designed by happydesign
+        </a>
       </div>
     </footer>
   );
