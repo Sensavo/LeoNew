@@ -1,4 +1,4 @@
-import { Shield, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const HeroSection = () => {
@@ -19,7 +19,11 @@ export const HeroSection = () => {
           <div className="text-left animate-fade-in">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-              <Shield className="w-4 h-4 text-primary" />
+              <img 
+                src="https://aipcmy.com/images/logo-2.svg" 
+                alt="AI PC Protect" 
+                className="w-4 h-4"
+              />
               <span className="text-sm font-medium text-primary">About Our Team</span>
             </div>
 
@@ -37,17 +41,21 @@ export const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect rounded-full"
+                asChild
               >
-                Download Now
-                <ChevronRight className="w-5 h-5 ml-2" />
+                <a href="https://aipcmy.com/downloads/AIPCInstaller_1.0.0.5.exe">
+                  Download Now
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </a>
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-border text-foreground hover:bg-secondary px-8 py-6 text-base font-medium"
+                className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base font-medium rounded-full"
+                asChild
               >
-                Contact Us
+                <a href="https://aipcmy.com/#contact">Contact Us</a>
               </Button>
             </div>
 
@@ -82,7 +90,11 @@ export const HeroSection = () => {
               <div className="absolute bottom-6 left-6 right-6 bg-card/90 backdrop-blur-sm rounded-xl p-4 border border-border">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-primary" />
+                    <img 
+                      src="https://aipcmy.com/images/logo-2.svg" 
+                      alt="AI PC Protect" 
+                      className="w-5 h-5"
+                    />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-foreground">Enterprise Grade Security</div>
