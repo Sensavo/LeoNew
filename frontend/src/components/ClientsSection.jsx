@@ -9,7 +9,7 @@ const clients = [
   },
   { 
     name: 'Wells Fargo', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Wells_Fargo_Logo_%282020%29.svg'
+    logo: 'https://cdn.brandfetch.io/id7Hk1yebW/w/400/h/400/theme/dark/icon.png?c=1bfwsmEH20zzEfSNTed'
   },
   { 
     name: 'Spotify', 
@@ -25,11 +25,11 @@ const clients = [
   },
   { 
     name: 'US Postal Service', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/USPS_logo.svg'
+    logo: 'https://cdn.brandfetch.io/idtcjMbj4u/w/400/h/400/theme/dark/icon.png?c=1bfwsmEH20zzEfSNTed'
   },
   { 
     name: 'Saks Fifth Ave', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Saks_Fifth_Avenue_Logo_Vertical_2007.svg'
+    logo: 'https://cdn.brandfetch.io/idfNl4xR4i/theme/dark/logo.svg?c=1bfwsmEH20zzEfSNTed'
   },
 ];
 
