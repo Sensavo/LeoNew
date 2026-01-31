@@ -6,10 +6,10 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
+    { name: 'About', href: '/' },
     { name: 'Cyber Intelligence', href: 'https://aipcmy.com/' },
     { name: 'Security Software', href: 'https://aipcmy.com/' },
-    { name: 'Privacy Policy', href: 'https://aipcmy.com/' },
+    { name: 'Privacy Policy', href: '/privacy' },
   ];
 
   return (

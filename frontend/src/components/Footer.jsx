@@ -1,9 +1,9 @@
 export const Footer = () => {
   const footerLinks = [
-    { name: 'About', href: '#about' },
+    { name: 'About', href: '/' },
     { name: 'Cyber Intelligence', href: 'https://aipcmy.com/' },
     { name: 'Security Software', href: 'https://aipcmy.com/' },
-    { name: 'Privacy Policy', href: 'https://aipcmy.com/' },
+    { name: 'Privacy Policy', href: '/privacy' },
   ];
 
   return (
