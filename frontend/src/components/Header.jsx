@@ -23,9 +23,6 @@ export const Header = () => {
               alt="AI PC Protect Logo" 
               className="h-8 w-auto"
             />
-            <span className="text-lg font-bold tracking-wide text-foreground">
-              AI PC PROTECT
-            </span>
           </a>
 
           {/* Desktop Navigation */}
