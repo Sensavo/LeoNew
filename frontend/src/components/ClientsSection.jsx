@@ -1,7 +1,15 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    logo: 'https://cdn.simpleicons.org/microsoft/white'
+    // Microsoft 4-square logo as SVG inline
+    svgLogo: (
+      <svg viewBox="0 0 23 23" className="w-10 h-10">
+        <rect x="0" y="0" width="11" height="11" fill="#f25022"/>
+        <rect x="12" y="0" width="11" height="11" fill="#7fba00"/>
+        <rect x="0" y="12" width="11" height="11" fill="#00a4ef"/>
+        <rect x="12" y="12" width="11" height="11" fill="#ffb900"/>
+      </svg>
+    )
   },
   { 
     name: 'Malwarebytes', 
@@ -9,27 +17,26 @@ const clients = [
   },
   { 
     name: 'Wells Fargo', 
-    // Wells Fargo doesn't have simple icon, use text-based fallback
     textLogo: 'WELLS FARGO',
     logoStyle: 'text'
   },
   { 
     name: 'Spotify', 
-    logo: 'https://cdn.simpleicons.org/spotify/white'
+    logo: 'https://cdn.simpleicons.org/spotify/1DB954'
   },
   { 
     name: 'AirBNB', 
-    logo: 'https://cdn.simpleicons.org/airbnb/white'
+    logo: 'https://cdn.simpleicons.org/airbnb/FF5A5F'
   },
   { 
     name: 'Zoom', 
-    logo: 'https://cdn.simpleicons.org/zoom/white'
+    logo: 'https://cdn.simpleicons.org/zoom/2D8CFF'
   },
   { 
     name: 'US Postal Inspection Service', 
-    // USPS logo
     textLogo: 'USPS',
-    logoStyle: 'badge'
+    logoStyle: 'badge',
+    badgeColor: 'bg-blue-600'
   },
   { 
     name: 'Saks Fifth Avenue', 
@@ -38,50 +45,63 @@ const clients = [
   },
   { 
     name: "Macy's", 
-    // Macy's star logo
-    logo: 'https://cdn.simpleicons.org/macys/white'
+    // Red star for Macy's
+    svgLogo: (
+      <svg viewBox="0 0 24 24" className="w-10 h-10" fill="#E21A2C">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    )
   },
   { 
     name: 'Winning Poker Network', 
     textLogo: 'WPN',
-    logoStyle: 'badge'
+    logoStyle: 'badge',
+    badgeColor: 'bg-green-600'
   },
   { 
     name: 'CXracing', 
     textLogo: 'CXR',
-    logoStyle: 'badge'
+    logoStyle: 'badge',
+    badgeColor: 'bg-orange-600'
   },
   { 
     name: 'Tris', 
     textLogo: 'TRIS',
-    logoStyle: 'badge'
+    logoStyle: 'badge',
+    badgeColor: 'bg-purple-600'
   },
 ];
 
 export const ClientsSection = () => {
   const renderLogo = (client) => {
-    if (client.logo) {
+    if (client.svgLogo) {
       return (
-        <div className="w-full h-12 flex items-center justify-center mb-3">
+        <div className="w-full h-14 flex items-center justify-center mb-2">
+          {client.svgLogo}
+        </div>
+      );
+    } else if (client.logo) {
+      return (
+        <div className="w-full h-14 flex items-center justify-center mb-2">
           <img 
             src={client.logo} 
             alt={client.name}
-            className="max-h-10 max-w-[100px] object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+            className="max-h-10 max-w-[100px] object-contain"
           />
         </div>
       );
     } else if (client.logoStyle === 'text') {
       return (
-        <div className="w-full h-12 flex items-center justify-center mb-3">
-          <span className="text-lg font-bold tracking-wider text-white/70 group-hover:text-white transition-colors">
+        <div className="w-full h-14 flex items-center justify-center mb-2">
+          <span className="text-base font-bold tracking-widest text-white/80 group-hover:text-white transition-colors">
             {client.textLogo}
           </span>
         </div>
       );
     } else {
       return (
-        <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
-          <span className="text-sm font-bold text-primary">{client.textLogo}</span>
+        <div className={`w-12 h-12 rounded-xl ${client.badgeColor || 'bg-primary/30'} flex items-center justify-center mb-2 group-hover:scale-105 transition-transform`}>
+          <span className="text-sm font-bold text-white">{client.textLogo}</span>
         </div>
       );
     }
@@ -117,7 +137,7 @@ export const ClientsSection = () => {
           {clients.map((client, index) => (
             <div
               key={index}
-              className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-6 flex flex-col items-center justify-center hover-lift group min-h-[130px]"
+              className="bg-background/80 backdrop-blur-sm border border-border rounded-xl p-5 flex flex-col items-center justify-center hover-lift group min-h-[130px]"
             >
               {renderLogo(client)}
               <span className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors text-center">
