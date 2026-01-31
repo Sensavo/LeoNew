@@ -6,10 +6,10 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Cyber Intelligence', href: 'https://aipcmy.com/' },
-    { name: 'Security Software', href: 'https://aipcmy.com/' },
-    { name: 'Privacy Policy', href: 'https://aipcmy.com/' },
+    { name: 'Intelligence Gathering', href: '#intelligence' },
+    { name: 'Our Approach', href: '#approach' },
+    { name: 'Clients', href: '#clients' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
@@ -45,7 +45,7 @@ export const Header = () => {
               className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background px-6 rounded-full"
               asChild
             >
-              <a href="https://aipcmy.com/#contact">Contact Us</a>
+              <a href="#contact">Contact Us</a>
             </Button>
           </div>
 
@@ -78,7 +78,7 @@ export const Header = () => {
               className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background w-full mt-4 rounded-full"
               asChild
             >
-              <a href="https://aipcmy.com/#contact">Contact Us</a>
+              <a href="#contact">Contact Us</a>
             </Button>
           </nav>
         </div>

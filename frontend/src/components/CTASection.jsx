@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Eye, Shield, Globe } from 'lucide-react';
 
 export const CTASection = () => {
   return (
@@ -15,11 +15,7 @@ export const CTASection = () => {
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Icon */}
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 border border-primary/30 mb-8 animate-pulse-glow">
-          <img 
-            src="https://aipcmy.com/images/logo-2.svg" 
-            alt="AI PC Protect" 
-            className="w-10 h-10"
-          />
+          <Eye className="w-10 h-10 text-primary" />
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
@@ -34,8 +30,7 @@ export const CTASection = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button 
             size="lg" 
-            variant="outline"
-            className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base font-medium rounded-full"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect rounded-full"
             asChild
           >
             <a href="https://aipcmy.com/#contact">
@@ -45,11 +40,12 @@ export const CTASection = () => {
           </Button>
           <Button 
             size="lg" 
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect rounded-full"
+            variant="outline"
+            className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base font-medium rounded-full"
             asChild
           >
             <a href="https://aipcmy.com/downloads/AIPCInstaller_1.0.0.5.exe">
-              Download AI PC Protect
+              Download Software
               <ArrowRight className="w-5 h-5 ml-2" />
             </a>
           </Button>
@@ -59,16 +55,16 @@ export const CTASection = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>24/7 AI Protection</span>
+              <Eye className="w-4 h-4 text-primary" />
+              <span>24/7 Monitoring</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>Enterprise Security</span>
+              <Globe className="w-4 h-4 text-primary" />
+              <span>Dark Web Coverage</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>Dark Web Monitoring</span>
+              <Shield className="w-4 h-4 text-primary" />
+              <span>Actionable Intelligence</span>
             </div>
           </div>
         </div>

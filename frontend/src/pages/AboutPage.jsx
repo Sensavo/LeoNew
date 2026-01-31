@@ -1,7 +1,7 @@
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
-import { ExpertiseSection } from '@/components/ExpertiseSection';
-import { ProactiveSection } from '@/components/ProactiveSection';
+import { IntelligenceSection } from '@/components/IntelligenceSection';
+import { PersistenceSection } from '@/components/PersistenceSection';
 import { ClientsSection } from '@/components/ClientsSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
@@ -12,8 +12,8 @@ const AboutPage = () => {
       <Header />
       <main>
         <HeroSection />
-        <ExpertiseSection />
-        <ProactiveSection />
+        <IntelligenceSection />
+        <PersistenceSection />
         <ClientsSection />
         <CTASection />
       </main>
