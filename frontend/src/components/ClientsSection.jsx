@@ -1,7 +1,7 @@
 const clients = [
   { 
     name: 'Microsoft', 
-    logo: 'https://cdn.simpleicons.org/microsoft/white'
+    logo: 'https://cdn.simpleicons.org/windows11/white'
   },
   { 
     name: 'Malwarebytes', 
@@ -25,11 +25,11 @@ const clients = [
   },
   { 
     name: 'US Postal Service', 
-    logo: 'https://cdn.simpleicons.org/unitedstatespostalservice/white'
+    initials: 'USPS'
   },
   { 
     name: 'Saks Fifth Ave', 
-    logo: null
+    initials: 'S5A'
   },
 ];
 
@@ -77,7 +77,7 @@ export const ClientsSection = () => {
                 </div>
               ) : (
                 <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-3 group-hover:bg-primary/30 transition-colors">
-                  <span className="text-lg font-bold text-primary">S5</span>
+                  <span className="text-sm font-bold text-primary">{client.initials}</span>
                 </div>
               )}
               <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors text-center">
