@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Shield, ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 
 export const CTASection = () => {
   return (
@@ -14,8 +14,12 @@ export const CTASection = () => {
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Icon */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 border border-primary/30 mb-8 animate-pulse-glow">
-          <Shield className="w-8 h-8 text-primary" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 border border-primary/30 mb-8 animate-pulse-glow">
+          <img 
+            src="https://aipcmy.com/images/logo-2.svg" 
+            alt="AI PC Protect" 
+            className="w-10 h-10"
+          />
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
@@ -30,18 +34,24 @@ export const CTASection = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button 
             size="lg" 
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect"
+            variant="outline"
+            className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base font-medium rounded-full"
+            asChild
           >
-            <Mail className="w-5 h-5 mr-2" />
-            Contact Us Now
+            <a href="https://aipcmy.com/#contact">
+              <Mail className="w-5 h-5 mr-2" />
+              Contact Us Now
+            </a>
           </Button>
           <Button 
             size="lg" 
-            variant="outline" 
-            className="border-border text-foreground hover:bg-secondary px-8 py-6 text-base font-medium"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium glow-effect rounded-full"
+            asChild
           >
-            Download AI PC Protect
-            <ArrowRight className="w-5 h-5 ml-2" />
+            <a href="https://aipcmy.com/downloads/AIPCInstaller_1.0.0.5.exe">
+              Download AI PC Protect
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </a>
           </Button>
         </div>
 
