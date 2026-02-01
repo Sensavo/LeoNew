@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Intelligence Gathering | AI PC Protect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="https://aipcmy.com/" class="logo">
+                <img src="https://aipcmy.com/images/logo-2.svg" alt="AI PC Protect Logo">
+            </a>
+            <nav class="nav-desktop">
+                <a href="#intelligence">Intelligence Gathering</a>
+                <a href="#approach">Our Approach</a>
+                <a href="#clients">Clients</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn btn-outline header-cta">Contact Us</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav">
+                <a href="#intelligence">Intelligence Gathering</a>
+                <a href="#approach">Our Approach</a>
+                <a href="#clients">Clients</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span>Interactive Intelligence Gathering</span>
+                </div>
+                <h1>Live Interactive <span class="text-primary">Cyber Intelligence</span> Gathering</h1>
+                <p class="hero-desc">Featuring Actionable Alerts. Throughout the clearnet and darknet, there are many websites and hidden services where cyber criminals congregate and conduct their planning.</p>
+                <p class="hero-subdesc">The only way to detect plots in their conception stage is to monitor these networks and conduct both proactive and reactive operations.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        Get Started
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#intelligence" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Monitoring</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Dark</div>
+                        <div class="stat-label">Web Coverage</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Real</div>
+                        <div class="stat-label">Human Intel</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1548092372-0d1bd40894a3?auto=format&fit=crop&w=800&q=80" alt="Cyber Intelligence Monitoring">
+                    <div class="hero-image-overlay"></div>
+                    <div class="hero-image-badge">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="badge-title">Actionable Intelligence</div>
+                            <div class="badge-subtitle">Detect threats before they materialize</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-decor hero-decor-1"></div>
+                <div class="hero-decor hero-decor-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intelligence Section -->
+    <section id="intelligence" class="intelligence">
+        <div class="section-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Gather <span class="text-primary">Intelligence</span></h2>
+                <p>We conduct aggressive, reactive and proactive cyber intelligence operations that yield actionable tips before the damage is done.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Clearnet & Darknet Monitoring</h3>
+                    <p>Continuous surveillance of websites and hidden services where cyber criminals congregate and conduct their planning and business.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Criminal Network Access</h3>
+                    <p>Many sites require membership and specific user credibility. Our team has built trust in various criminal communities to gain access.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M5 8l6 6"></path>
+                            <path d="M4 14l6-6 2-3"></path>
+                            <path d="M2 5h12"></path>
+                            <path d="M7 2h1"></path>
+                            <path d="M22 22l-5-10-5 10"></path>
+                            <path d="M14 18h6"></path>
+                        </svg>
+                    </div>
+                    <h3>Multilingual Intelligence</h3>
+                    <p>Conversations on these sites are in various languages, but their common goal of conducting fraud unites them all. We cover all major languages.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3>Proactive Detection</h3>
+                    <p>The only way to detect plots in their conception stage is to monitor these networks and conduct both proactive and reactive operations.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>Actionable Alerts</h3>
+                    <p>We do not simply alert you and say "someone mentioned your company" - we get to work and gather as many details as possible.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3>Human Intelligence</h3>
+                    <p>This cannot be done using automated bots and machine learning - it requires real human interaction by skilled cyber security experts.</p>
+                </div>
+            </div>
+            <div class="info-block">
+                <div class="info-content">
+                    <h3>Beyond Automated Scanning</h3>
+                    <p>Our approach goes far beyond automated tools. We build trust within criminal communities, engage in conversations, and gather intelligence that no bot or AI could ever access.</p>
+                    <p>When we identify a threat, we don't just alert you - we investigate thoroughly, gathering identifying information about attackers when possible.</p>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Dark Web Monitoring">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section id="approach" class="approach">
+        <div class="container approach-container">
+            <div class="approach-image-wrapper">
+                <div class="approach-image-container">
+                    <img src="https://images.pexels.com/photos/5473955/pexels-photo-5473955.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cyber Security Operations">
+                </div>
+                <div class="approach-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <div>
+                        <div class="badge-title">100% Human Intel</div>
+                        <div class="badge-subtitle">No bots, no automated scanning</div>
+                    </div>
+                </div>
+            </div>
+            <div class="approach-content">
+                <h2>Are You As <span class="text-primary">Persistent</span> As Those Targeting You?</h2>
+                <p class="approach-desc">Hackers and social engineers are very persistent with their actions. When you read about a company that had its server compromised, you rarely read how long it took for the attackers to achieve their goals.</p>
+                <p class="approach-quote">Often it takes many attempts and techniques over a long period of time. As the old saying goes: <strong>"You have to be right 100% of the time, they only have to be right once."</strong></p>
+                <ul class="checklist">
+                    <li>
+                        <div class="check-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>We gather intelligence with the goal of detecting threats in their planning stages</span>
+                    </li>
+                    <li>
+                        <div class="check-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>We identify attackers and gather as much detail as possible including identifying information</span>
+                    </li>
+                    <li>
+                        <div class="check-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Real human interaction by skilled cyber security experts who have built trust in communities</span>
+                    </li>
+                    <li>
+                        <div class="check-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Proactive and reactive operations across clearnet and darknet</span>
+                    </li>
+                    <li>
+                        <div class="check-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>For obvious reasons we cannot disclose all our techniques, but the results speak for themselves</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+        <div class="clients-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Companies We've <span class="text-primary">Protected</span></h2>
+                <p>Some of the companies we provided with actionable intelligence and/or complete proof of concept security software.</p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-card">
+                    <div class="client-logo">
+                        <svg viewBox="0 0 23 23" width="40" height="40">
+                            <rect x="0" y="0" width="11" height="11" fill="white"/>
+                            <rect x="12" y="0" width="11" height="11" fill="white"/>
+                            <rect x="0" y="12" width="11" height="11" fill="white"/>
+                            <rect x="12" y="12" width="11" height="11" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="client-name">Microsoft</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/malwarebytes/white" alt="Malwarebytes">
+                    </div>
+                    <span class="client-name">Malwarebytes</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/wellsfargo/white" alt="Wells Fargo">
+                    </div>
+                    <span class="client-name">Wells Fargo</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/spotify/white" alt="Spotify">
+                    </div>
+                    <span class="client-name">Spotify</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/airbnb/white" alt="AirBNB">
+                    </div>
+                    <span class="client-name">AirBNB</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/zoom/white" alt="Zoom">
+                    </div>
+                    <span class="client-name">Zoom</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/usps/white" alt="US Postal Service">
+                    </div>
+                    <span class="client-name">US Postal Service</span>
+                </div>
+                <div class="client-card">
+                    <div class="client-logo">
+                        <img src="https://cdn.simpleicons.org/macys/white" alt="Macy's">
+                    </div>
+                    <span class="client-name">Macy's</span>
+                </div>
+            </div>
+            <p class="clients-note">And many more companies, government organizations, and financial institutions.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta">
+        <div class="cta-bg"></div>
+        <div class="cta-circle cta-circle-1"></div>
+        <div class="cta-circle cta-circle-2"></div>
+        <div class="container cta-container">
+            <div class="cta-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+            <h2>Contact Us For More <span class="text-primary">Information</span></h2>
+            <p>We help businesses of all sizes learn about cyber threats well before they materialize. Contact us to learn how you too can benefit from our unique approach.</p>
+            <div class="cta-buttons">
+                <a href="https://aipcmy.com/#contact" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Contact Us Now
+                </a>
+                <a href="https://aipcmy.com/downloads/AIPCInstaller_1.0.0.5.exe" class="btn btn-outline">
+                    Download Software
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span>24/7 Monitoring</span>
+                </div>
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>Dark Web Coverage</span>
+                </div>
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Actionable Intelligence</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <a href="https://aipcmy.com/" class="logo">
+                <img src="https://aipcmy.com/images/logo-2.svg" alt="AI PC Protect Logo">
+            </a>
+            <nav class="footer-nav">
+                <a href="#intelligence">Intelligence Gathering</a>
+                <a href="#approach">Our Approach</a>
+                <a href="#clients">Clients</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="https://aipcmy.com/#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+        <div class="footer-credit">
+            <a href="https://www.happydesign.pro/" target="_blank" rel="noopener noreferrer">designed by happydesign</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const menuIcon = document.querySelector('.menu-icon');
+            const closeIcon = document.querySelector('.close-icon');
+            
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            } else {
+                menu.classList.add('open');
+                menuIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+            }
+        }
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.querySelector('.menu-icon').style.display = 'block';
+                document.querySelector('.close-icon').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
